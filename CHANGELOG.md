@@ -1,8 +1,26 @@
-# Unreleased - 2026-11-20
+# Version 4.9 - 2026-11-22
+
+Owner-requested changes, after the owner saw builders lose the spec more often
+since 4.8.1 (diagnosis in the lead session: the spec was buried under lead-only
+rules in the worker's context):
+
+- daily-workflow.md 6: reverses the 4.8.1 rule that a Claude sub-agent brief
+  requires /dev. No worker reads dev-router.md or daily-workflow.md; it reads
+  dev-guardrails SKILL.md and the references its task needs.
+- daily-workflow.md 6: the brief copies the full text of every AC of the task,
+  not only the AC IDs. The worker restates the ACs first and returns one line per
+  AC (met / not met / not checked, with evidence); a missing AC is a finding.
+- daily-workflow.md 7a moved to workflow/keep-warm.md, and the GPT long-context
+  prices in section 2 moved to workflow/long-context-pricing.md. daily-workflow.md
+  keeps a short pointer for each, so only the lead reads them, and only when
+  needed. References updated in adapters/claude/warm.md, README.md,
+  project-setup.md and tools/watch-codex-job.sh.
+
+Also in this version (first recorded as Unreleased on 2026-11-20):
 
 Owner-requested addition:
 
-- daily-workflow.md 2: "Long-context surcharge for GPT models". Above 272K input
+- daily-workflow.md 2 (now long-context-pricing.md): "Long-context surcharge for GPT models". Above 272K input
   tokens the whole request costs 2x on input and cache and 1.5x on output
   (Sol 6.2 and Terra 6.1 figures, checked on OpenAI's pages on 2026-11-20). It
   also records what OpenAI does not state and which providers were not checked.

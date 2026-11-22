@@ -78,7 +78,7 @@ not cover: context, question, options and its recommendation, under 400 words.
   scratch copy and confirms a test goes red. The lead also reads the builder's whole progress log
   once and compares it with the final report.
 
-Details: [workflow/daily-workflow.md](workflow/daily-workflow.md) sections 6, 7a and 8, and
+Details: [workflow/daily-workflow.md](workflow/daily-workflow.md) sections 6 and 8, [workflow/keep-warm.md](workflow/keep-warm.md), and
 [dev-guardrails/references/verification.md](dev-guardrails/references/verification.md).
 
 The tier labels in [workflow/daily-workflow.md](workflow/daily-workflow.md) section 2 are the

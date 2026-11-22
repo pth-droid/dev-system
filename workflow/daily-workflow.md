@@ -79,43 +79,9 @@ request passes a context threshold, and a long-running agent sits above it on
 almost every request. Pick the model for a role by the context that role will
 reach, not only by difficulty, and record the thresholds in project-setup.md.
 
-### Long-context surcharge for GPT models
-
-Checked on 2026-11-20 against OpenAI's model pages for
-[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) and
-[GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra),
-and its [pricing page](https://developers.openai.com/api/docs/pricing). Prices
-change. Read the page again before you rely on a figure.
-
-The rule: when one request has more than 272K input tokens, the WHOLE request is
-priced higher, not only the tokens after 272K. Input and cached-input rates are
-2x. Output is 1.5x.
-
-| Model | Short context, USD per 1M (input / cached / output) | Over 272K input tokens (input / cached / output) |
-| --- | --- | --- |
-| Sol 6.2 | 2 / 0.10 / 10 | 4 / 0.20 / 15 |
-| Terra 6.1 | 1 / 0.05 / 5 | 2 / 0.10 / 7.50 |
-
-- Both models have a 1.05M context window, 922K maximum input and 128K maximum
-  output. The window is larger than the threshold, so a request can pass 272K
-  without any error. Only the bill shows it.
-- This is a cliff, not a slope. A 300K-token request on Sol 6.2 pays the long
-  rate on all 300K input tokens: about 1.20 USD of input, not about 0.60 USD.
-- The same multipliers appear on every listed gpt-5.4 and newer row (5.4, 5.5,
-  5.6, 6, 6.1, 6.2). The pro models have no cached rate: input 2x, output 1.5x.
-  Older rows (gpt-5.2 and earlier, mini and nano) show no long-context price.
-- Batch, Flex and Fast have their own long-context columns with the same
-  multipliers for these two models. Regional processing adds 10% and no
-  long-context regional rate is listed.
-- NOT STATED by OpenAI: whether cached tokens or reasoning tokens count toward
-  the 272K threshold. Assume that cached input counts. Treat this as unverified.
-- NOT CHECKED here: Deepseek 4.1 Flash, GLM 5.3 Flash and any other provider.
-  Their thresholds stay UNKNOWN in project-setup.md until someone reads them.
-
-How to use it: before you give a Sol or Terra role to a builder, estimate the
-largest input that one request will reach. If it can pass 272K, either split the
-task or start a fresh session before that point, or price the role at the long
-column. Do not compare models on the short column alone.
+Figures for GPT models (the 272K-token price cliff) are in
+[long-context-pricing.md](long-context-pricing.md). Read it only when choosing a
+model for a role.
 
 ## 3. One-time project bootstrap
 
@@ -208,7 +174,9 @@ useful. Resume its actual session/agent ID if supported; otherwise use a handoff
 Do not claim context continuity that the runtime does not provide.
 
 Send the worker:
-- Task ID, outcome, approved spec/revision and relevant AC IDs.
+- Task ID, outcome, the approved spec revision and its path, and the full text
+  of every AC this task covers, copied into the brief. IDs alone are not enough:
+  a worker that does not open the spec still has the ACs in front of it.
 - Absolute assigned worktree, branch, repo/common Git identity, base/candidate,
   canonical skill path, resource-ledger path, owned scope and unrelated edits.
 - Confirm the worker will actually run tools with that working directory and safe
@@ -220,8 +188,14 @@ Send the worker:
   files. No commits on main, no push, no amend or rebase of reviewed commits.
 - Return format: READY_FOR_REVIEW or BLOCKED; candidate commit SHA, changed files, AC results,
   exact commands/results, evidence pointers, limitations, next useful question.
-- For a Claude sub-agent: require the /dev workflow in the brief (this runbook
-  and dev-guardrails), every time, not only for large changes.
+- Spec first: the worker restates the task's ACs in its first step, and its
+  return gives one line per AC (met / not met / not checked, with the evidence
+  pointer). An AC missing from the return is a review finding.
+- Never tell a worker, a Claude sub-agent included, to run /dev or to read this
+  runbook or dev-router.md. They are lead material (pools, prices, keep-warm,
+  release, owner reports); in a worker's context they bury the spec. The worker
+  reads only dev-guardrails SKILL.md and the references its task needs (tdd.md;
+  planning-handoff.md for an assignment that turns out wrong).
 - When the worker's model tier is lower than main's: on any decision or
   uncertainty the approved spec does not settle, it messages main before going
   on (cross-session messaging, e.g. SendMessage to the lead) to ask for advice.
@@ -253,81 +227,10 @@ except the owner-enabled keep-warm wake-up in section 7a.
 
 ## 7a. Keep the lead session warm while it waits (owner-enabled)
 
-This is an owner instruction, not a host default. On a host whose prompt cache
-expires (about one hour in Claude Code), a lead that resumes after the expiry
-writes its whole context again at the full write price; one request before the
-expiry costs a cache read, a small fraction of that. It applies only when
-project-setup.md records keep-warm as enabled or the owner turns it on, and the
-host has a wake-up tool. Otherwise skip this section.
-
-When the lead ends a turn to wait, it arms ONE wake-up shortly before the cache
-expires (50 minutes in Claude Code), and each wake-up arms the next one. This
-fixed cadence keeps any two requests closer together than the cache lifetime,
-so real turns in between need no re-arming. Never keep two wake-ups.
-
-While a builder is in flight and the host can run a background command that
-wakes the lead when it ends, watch by event instead of by a fixed tick. Most of
-the cost of a check is the lead reading its whole context again, not the
-signals it reads, so wake the model only when there is something to say.
-- A watcher script (Codex jobs launched through the Claude Code plugin:
-  `tools/watch-codex-job.sh`) polls the cheap signals every 5 minutes without
-  the model. It ends, which wakes the lead, only on: a new commit in the
-  builder's worktree, the job finished or failed, a usage-limit or sign-in
-  error line in its log, or a heartbeat after 40 minutes without any of these.
-  The heartbeat stays under the cache lifetime, so it replaces the 50-minute
-  tick while the watcher runs. Never keep a watcher and a tick at once.
-- The watcher keeps a cursor (a state file) and prints only what is new since
-  the last wake-up: new progress lines, new commits, the change in the count
-  of failed commands, the latest rate-limit line. Set the cursor to the current
-  counts before the first run.
-- Do not read the builder's session rollout or transcript, except to diagnose
-  an error the watcher reported.
-- A Claude sub-agent needs no watcher: it messages main itself (questions,
-  section 6) and the host reports when it ends.
-
-A wake-up is also the progress check. Do exactly this, then stop:
-- Read the cheap signals of work in flight: the builder's newest commit, the
-  last lines of its log or report file, the host's status of the agent. Never
-  read its transcript.
-- Send the checks and the next wake-up in one message, then answer in one line
-  (time, what was checked, what changed). Every extra request and every word
-  written here is read again on all later steps.
-- Name the source of every claim in that line: "the builder's log says ...",
-  "commit ...". Mark what main has not checked itself as unverified. A builder
-  sends nothing on its own; never write "the builder reports" as if it were a
-  checked fact.
-- Act only when the work finished (start the review), stood still across two
-  consecutive checks or asked a question (report it, stop watching), or a usage
-  limit was hit (save state, section 10).
-
-What ends keep-warm depends on what the lead waits for. Do not count wake-ups.
-
-| Waiting for | Keep warm until |
-| --- | --- |
-| A builder or runner in flight | It finishes, stands still across two checks, or the watch ceiling passes (default 5 hours). Quiet hours do not end this. |
-| The owner | Quiet hours begin (default 23:00-07:00 local), or the owner turns it off. |
-
-It also ends when the change is released or the session is about to be replaced
-by a new one.
-
-The owner controls it in plain words, in any language, or with the host's short
-command when one is installed:
-- on: "keep warm", "keep the session warm", "bật giữ ấm";
-- off: "stop keep-warm", "stop warming", "let it go cold", "tắt giữ ấm";
-- until a time: "keep warm until 22:00", "giữ ấm tới 22:00";
-- status: "is keep-warm on?", "giữ ấm đang bật không?".
-
-An override lasts for the session. A bare "stop", "pause" or "nghỉ" is not a
-keep-warm command; ask when unsure. Say in one line every time the state
-changes and why ("keep-warm on until 23:00", "keep-warm off: builder finished").
-
-Changing the model or the effort level in the middle of a lead session starts
-the cache over (on the Claude API either one does), so do not change them for
-no reason, and keep the wake-up prompt to one short line. Saving the cache is
-never a reason to keep an unsuitable model or effort: when the work needs more
-capability, quality comes first; switch now, or at a session boundary if the
-change can wait without harming the result. Keep-warm also never outranks a
-stop instruction from the owner.
+Lead only, and only when project-setup.md records keep-warm as enabled or the
+owner turns it on: then read [keep-warm.md](keep-warm.md) once per session
+(wake-up cadence, the event watcher for a builder in flight, what a wake-up
+checks, what ends keep-warm). Otherwise skip it. Workers never read it.
 
 ## 8. Main performs the default post-development review
 

@@ -29,7 +29,7 @@ Authorized fallback when delegation is unavailable:
 Can start a separate session that reports back? Model for a handed-off QUICK_FIX (dev-router.md 3c):
 Context threshold after which each configured model costs more (or none):
 Prompt cache lifetime and wake-up tool on this host (or none):
-Keep-warm for the lead session (daily-workflow.md 7a): on / off (owner's choice):
+Keep-warm for the lead session (keep-warm.md): on / off (owner's choice):
 Quiet hours for keep-warm (default 23:00-07:00 local):
 Watch ceiling for work in flight (default 5 hours):
 

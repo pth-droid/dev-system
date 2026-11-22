@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Event-driven watch of a background Codex job launched through the Claude Code plugin (daily-workflow.md 7a).
+# Event-driven watch of a background Codex job launched through the Claude Code plugin (keep-warm.md).
 # Run it as a background command; it costs no model tokens while it waits. It exits - which wakes the lead - on:
 #   a new commit in the builder's worktree, the job finished/failed, a usage-limit or sign-in error line,
 #   or a heartbeat (default 40 min, under the ~1 h prompt-cache lifetime, so it also keeps the cache warm).
