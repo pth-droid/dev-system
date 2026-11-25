@@ -1,3 +1,16 @@
+# Version 4.10.1 - 2026-11-25
+
+Owner-requested change, after /ship stopped at the PR: Claude Code 2.1.330 has
+a built-in /ship (commit, push, PR, watch CI, never merge) that takes the name,
+so the Dev System command no longer ran.
+
+- adapters/claude/ship.md renamed to adapters/claude/release.md; the command
+  is now /release. Its steps are unchanged; the description adds "release".
+- adapters/README.md: names release.md and warns not to install a command whose
+  name a host built-in already uses. README.vi.md: /ship -> /release.
+- Installed copy on this machine: ~/.claude/commands/release.md added,
+  ~/.claude/commands/ship.md removed.
+
 # Version 4.10 - 2026-11-25
 
 Owner-requested change, after a lead session in LH B2B found no filled

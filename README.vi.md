@@ -111,7 +111,7 @@ Giữ tài nguyên đúng chính sách vẫn là hoàn tất housekeeping.
 
 ## Dọn tàn tích khi bạn muốn: `/housekeeping`
 
-Phần dọn của `/ship`, không có phần phát hành, cho những việc xong rồi mà chưa
+Phần dọn của `/release` (trước 4.10.1 tên là `/ship`), không có phần phát hành, cho những việc xong rồi mà chưa
 dọn. Bạn gõ `/housekeeping` (Codex: `$housekeeping`) trong thư mục của repo.
 
 1. Agent tìm tàn tích của đúng repo đó: worktree, nhánh cục bộ và trên remote,

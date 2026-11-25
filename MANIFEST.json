@@ -1,26 +1,26 @@
 {
   "package": "dev-system",
-  "version": "4.10",
+  "version": "4.10.1",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 15851,
-      "sha256": "32819b68052c48cc912212a092b946aa85a00da3cf920c17b0cd45574e4cc458"
+      "bytes": 16496,
+      "sha256": "6da37ae4828028c65840ca9256d7afb68757e544fcbd2cb8e3e92dd9c598a2bf"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
       "sha256": "43593b9dc91fd60cea9346dca9c30194b1562c7c8abe6b81bb656c461c43dae1"
     },
     "README.vi.md": {
-      "bytes": 9176,
-      "sha256": "4b26655ff09517be21f1f9ceadc58e0081b51ae062612dd8ad05b35b2ade94aa"
+      "bytes": 9214,
+      "sha256": "21896ede5505ab2705698730ad0e9dd6cca14c9e32383d25cee56391cca29b30"
     },
     "VALIDATION.md": {
       "bytes": 6393,
       "sha256": "0406e103c6755b9bfa2fe54cd0a49cf5a726a66144ffc890d86ab9492aa1b6b0"
     },
     "adapters/README.md": {
-      "bytes": 2778,
-      "sha256": "7ef6f565927dbc899a010698eb3da51a768149091f696d73b6efba9628568fa7"
+      "bytes": 3073,
+      "sha256": "3f4c16d92fabdfd661617ceeeabd079a3ef30267757d3dbe6be5893cbcdd426b"
     },
     "adapters/claude/dev.md": {
       "bytes": 845,
