@@ -1,14 +1,14 @@
 {
   "package": "dev-system",
-  "version": "4.9",
+  "version": "4.10",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 14402,
-      "sha256": "0b8d6f3e73066f9adb0f768285a7596291258c61a962a5ed462376be47251fcf"
+      "bytes": 15851,
+      "sha256": "32819b68052c48cc912212a092b946aa85a00da3cf920c17b0cd45574e4cc458"
     },
     "INSTALL-HANDOFF.md": {
-      "bytes": 8357,
-      "sha256": "bafff19bf575ca48ef5ab0f748ca99efa28dcdce612ee572a9aab2e2880ac360"
+      "bytes": 8554,
+      "sha256": "43593b9dc91fd60cea9346dca9c30194b1562c7c8abe6b81bb656c461c43dae1"
     },
     "README.vi.md": {
       "bytes": 9176,
@@ -20,7 +20,7 @@
     },
     "adapters/README.md": {
       "bytes": 2778,
-      "sha256": "8c8f85f885d62987392b5c2c802f7bdb641ff7edece752171fda930c54c797c3"
+      "sha256": "7ef6f565927dbc899a010698eb3da51a768149091f696d73b6efba9628568fa7"
     },
     "adapters/claude/dev.md": {
       "bytes": 845,
@@ -123,24 +123,28 @@
       "sha256": "67349bb2bdbe2b119abb45e5fcc36d49a5106b6aec590386d9c5658c076a734f"
     },
     "workflow/daily-workflow.md": {
-      "bytes": 25465,
-      "sha256": "7b213ce60b0d34d4dbeb5a94b379f710128dbbdbb6b645a42131bfc6f06283b3"
+      "bytes": 25785,
+      "sha256": "a0b69598779b820d265ac848461e248ba4bf04ed88fa82978a2a1cbffaec9c02"
     },
     "workflow/dev-router.md": {
-      "bytes": 16716,
-      "sha256": "5dda7fb74d8367763ad3ce8740b59d09212e735d9a9584edf6a705feaf83a4f0"
+      "bytes": 17496,
+      "sha256": "c0e5ee9e59ac6fdfbb55ed8dcce886a81a2e8c5dc5df41fc75de946f0a2b0982"
     },
     "workflow/entry-sources.md": {
       "bytes": 849,
       "sha256": "1587a95f866bc37a176a306c39b329a61f68cbf29ea77a44a5e9991232b1cb72"
     },
+    "workflow/machine-setup.md": {
+      "bytes": 4713,
+      "sha256": "e42870125d096ec777617a4db0dff370940c75c62e5f61443e678a7badda588b"
+    },
     "workflow/project-setup.md": {
-      "bytes": 7449,
-      "sha256": "949927f6a8a2afbc441f2e19822cc44bd36199d615fca577bc83cfd39e2bf3d2"
+      "bytes": 4321,
+      "sha256": "98dd426d314a5eabe6781fe7866bce65f8614258a7859cf436d6b468b5a69acc"
     },
     "workflow/prompts.md": {
-      "bytes": 5824,
-      "sha256": "1586b0103df4a2e1f8be646d4a8b2585a61ca71b70a0604758f9bc1f3f141282"
+      "bytes": 5915,
+      "sha256": "51ba40e9751d8246a7c02cd0e09837b9a193b05dfe934576c8e2c2c4557b7933"
     },
     "workflow/release-setup.md": {
       "bytes": 3631,
@@ -180,15 +184,15 @@
     },
     "adapters/codex/source-qualification.md": {
       "bytes": 2376,
-      "sha256": "895fba68c2580cf51601821f5db2f770d21b9eb48651ffa42746238148d284d2"
+      "sha256": "65a71dfd1ecbae292ad273748377115b64b923e36b963104ca259185fa93a1d4"
     },
     "workflow/keep-warm.md": {
       "bytes": 4829,
-      "sha256": "898be5270e432756bc37e603967c254070fc9f0d8cfcf7d4d03915169cce52b2"
+      "sha256": "2b9d2a6794b73920b6bb3c20d3e88aec35d565f9919f20852a9e371756cbb1fc"
     },
     "workflow/long-context-pricing.md": {
       "bytes": 2337,
-      "sha256": "95217c96572842febd43c700e789b00cb11965ed6a695eae73fc8d67a41fb685"
+      "sha256": "c6ecc1ca403e7f9275d065b6aa577dcf8244d952165dfca70a2be010c5a01736"
     }
   }
 }

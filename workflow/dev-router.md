@@ -11,6 +11,18 @@ checkpoint. Identify the actual intent: plan, implement/fix, verify-only, or
 resume. An empty /dev resumes one unambiguous active change. If there is no goal,
 ask for it; if several changes compete, ask one priority question. Do not pick a
 random backlog item. The calendar or a new chat is not a reason to restart work.
+
+Setup files: find both filled copies, the machine setup (machine-setup.md says
+where) and the repository's `docs/agent-workflow/project-setup.md`. The
+templates in the Dev System `workflow/` folder are never a filled copy. If one
+is missing or has only placeholders, say so in one line, then fill it from
+evidence under daily-workflow.md section 3 before the first builder dispatch or
+test run; read-only triage may go on meanwhile. Write the machine setup at its
+default path; write project-setup.md in the change's worktree as a separate
+first commit, so it merges with that change. Do not choose a model, a source or
+a test environment that the filled files do not record. A fact that evidence
+cannot settle stays UNKNOWN and becomes one owner question with a
+recommendation.
 A request to clean leftovers of finished work, with nothing to release, is not
 a dev lane: it is the release-housekeeping skill's housekeeping sweep
 (/housekeeping).
@@ -128,7 +140,7 @@ A QUICK_FIX done inside a long lead or orchestration session pays for that
 session's whole context on every step; for a small fix that overhead costs more
 than the fix. When the host can start a separate session and receive its
 report, the orchestrating session hands the fix to a NEW session on the
-low-cost model recorded in project-setup.md, and stays out of the loop until
+low-cost model recorded in machine-setup.md, and stays out of the loop until
 the report arrives. 3a and 3b still say what the fix needs; this only says
 where it runs.
 

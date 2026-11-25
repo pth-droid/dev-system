@@ -30,7 +30,8 @@ Các chế độ dưới đây là yêu cầu bằng ngôn ngữ tự nhiên, kh
 
 ```text
 Đọc docs/agent-workflow/daily-workflow.md và skill dev-guardrails.
-Tự kiểm tra repo và các công cụ hiện có để hoàn thiện project-setup.md.
+Tự kiểm tra repo và các công cụ hiện có để hoàn thiện project-setup.md
+(thông tin của repo) và machine-setup.md (thông tin của máy, nếu máy chưa có).
 Chỉ ghi nhận model, effort, cách gọi/resume worker đã xác minh.
 Không tự cài dispatcher, thêm dịch vụ hoặc thay đổi CI.
 Chỉ hỏi tôi những quyết định nghiệp vụ, chi phí, rủi ro hoặc quyền còn thiếu;

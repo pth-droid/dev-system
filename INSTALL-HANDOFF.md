@@ -85,7 +85,9 @@ Keep every skill's references/assets/agents files; don't copy only SKILL.md.
 
 6. Install workflow files under `docs/agent-workflow/`, or the repo's established
    equivalent with all pointers adapted. Preserve populated project-setup values;
-   fill only new/missing facts after inspection. Merge release-setup and resource
+   fill only new/missing facts after inspection. Machine facts (host, pools,
+   sources, keep-warm) go in the machine's filled machine-setup.md, not in the
+   repository; record its path in project-setup.md when it is not the default. Merge release-setup and resource
    ledger conventions without replacing an existing release runbook. Templates
    are not verified settings or permissions.
 
@@ -95,7 +97,7 @@ Keep every skill's references/assets/agents files; don't copy only SKILL.md.
    owned cleanup plus proportional /dev routing and retained test environments.
    Only the requested local dev entry adapter is included; do not add unrelated
    hooks, CI, global aliases or scheduler jobs.
-   Keep tier/model mappings ONLY in workflow/project setup. Never enable blanket
+   Keep tier/model mappings ONLY in the workflow and machine-setup.md. Never enable blanket
    tool permissions to make deployment easy.
 
 8. Discover available build/test/CI/deploy tools, worktree roots, existing reusable

@@ -64,7 +64,7 @@ prices, supported effort enums, or a promise of model availability.
 
 Do not hardcode labels into API/CLI arguments. Resolve actual model IDs, effort
 support, permitted tools and cost constraints from the installed host once in
-[project-setup.md](project-setup.md). Record the real selected settings when the
+[machine-setup.md](machine-setup.md). Record the real selected settings when the
 host exposes them; otherwise write UNKNOWN. A label alone changes nothing.
 
 Use Tier 3 for a well-specified task in known code patterns; Tier 2 for a concrete
@@ -77,7 +77,7 @@ failed attempts and the owner's allowed pool. No automatic fallback outside it.
 A list price holds only for a short context. Some models charge more once a
 request passes a context threshold, and a long-running agent sits above it on
 almost every request. Pick the model for a role by the context that role will
-reach, not only by difficulty, and record the thresholds in project-setup.md.
+reach, not only by difficulty, and record the thresholds in machine-setup.md.
 
 Figures for GPT models (the 272K-token price cliff) are in
 [long-context-pricing.md](long-context-pricing.md). Read it only when choosing a
@@ -86,9 +86,11 @@ model for a role.
 ## 3. One-time project bootstrap
 
 Read repo instructions, existing specs, package manifests, scripts, test and CI
-configuration. Discover technical facts yourself. Complete the small setup record
-using actual evidence: skill path, source of truth, safe test environment,
-commands, runtime capabilities, available worker profiles and action permissions.
+configuration. Discover technical facts yourself. Complete the small setup records
+using actual evidence: in project-setup.md the skill path, source of truth, safe
+test environment, commands and action permissions; once per machine, in
+[machine-setup.md](machine-setup.md), runtime capabilities, available worker
+profiles and model pools.
 Do not ask the owner to supply build commands that the repo already documents.
 
 Ask only material product/cost/security choices or missing authorization, with
@@ -131,7 +133,8 @@ real one.
 
 ## 4. Start or resume the daily session
 
-Read project-setup.md, the active change record and its latest checkpoint, then
+Read the filled machine setup and project-setup.md (if one is missing, follow
+dev-router.md section 1 "Setup files"), the active change record and its latest checkpoint, then
 verify current branch, workspace, dirty/untracked state and actual worker status.
 Do not assume yesterday's worker is running or that its patch is integrated.
 Do not restart interviews, plans or reviews just because the calendar changed.
@@ -227,7 +230,7 @@ except the owner-enabled keep-warm wake-up in section 7a.
 
 ## 7a. Keep the lead session warm while it waits (owner-enabled)
 
-Lead only, and only when project-setup.md records keep-warm as enabled or the
+Lead only, and only when machine-setup.md records keep-warm as enabled or the
 owner turns it on: then read [keep-warm.md](keep-warm.md) once per session
 (wake-up cadence, the event watcher for a builder in flight, what a wake-up
 checks, what ends keep-warm). Otherwise skip it. Workers never read it.
@@ -405,7 +408,8 @@ Silence is never consent to the third row.
 
 ## Files used by this workflow
 
-- [project-setup.md](project-setup.md): fill technical facts once, maintain on change.
+- [project-setup.md](project-setup.md): template for one repository's facts; fill once, maintain on change.
+- [machine-setup.md](machine-setup.md): template for one machine's host, pools and sources (lead only).
 - [prompts.md](prompts.md): owner-facing start/resume/verify/wrap-up prompts.
 - [repo-instructions.md](repo-instructions.md): optional small repo instruction block.
 - Installed dev-guardrails: method, templates and phase-specific references.

@@ -35,8 +35,8 @@ fail in projects that lack that folder.
 
 `codex/source-qualification.md` is a reference note, not an installable
 skill: it says where Codex reports the model list and the credit state that
-project-setup.md "Source qualification" needs. It names no account-switching
-tool; each machine records its own in project-setup.md.
+machine-setup.md "Source qualification" needs. It names no account-switching
+tool; each machine records its own in machine-setup.md.
 
 Read-only discovery/menu checks verify registration without starting product
 work. Files installed and invocation verified are different statuses. If the host

@@ -1,3 +1,27 @@
+# Version 4.10 - 2026-11-25
+
+Owner-requested change, after a lead session in LH B2B found no filled
+project-setup.md and chose the builder model and the test environment itself.
+Cause: the machine-wide /dev adapter reads the Dev System `workflow/` folder, so
+the only project-setup.md the lead found was the blank template, and no rule
+said what to do when the filled copy is missing.
+
+- New workflow/machine-setup.md: the machine facts moved out of
+  project-setup.md (host capabilities, model pools, source qualification,
+  keep-warm). Filled once per machine at `local/machine-setup.md` in the Dev
+  System folder; `local/` is git-ignored. Lead only.
+- workflow/project-setup.md: now only one repository's facts. The filled copy
+  is `docs/agent-workflow/project-setup.md` in the repository, for the
+  repository-local and the machine-wide install alike.
+- dev-router.md 1 "Setup files": if either filled copy is missing, the lead says
+  so and fills it from evidence (daily-workflow.md 3) before the first builder
+  dispatch or test run. project-setup.md is a separate first commit in the
+  change's worktree. The lead does not choose a model, source or test
+  environment that the filled files do not record.
+- Pointers updated: daily-workflow.md 2, 3, 4, 7a and file list; dev-router.md
+  3c; keep-warm.md; long-context-pricing.md; prompts.md; adapters/README.md;
+  adapters/codex/source-qualification.md; README.md; INSTALL-HANDOFF.md 6, 7.
+
 # Version 4.9 - 2026-11-22
 
 Owner-requested changes, after the owner saw builders lose the spec more often

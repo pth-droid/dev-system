@@ -32,7 +32,7 @@ priced higher, not only the tokens after 272K. Input and cached-input rates are
 - NOT STATED by OpenAI: whether cached tokens or reasoning tokens count toward
   the 272K threshold. Assume that cached input counts. Treat this as unverified.
 - NOT CHECKED here: Deepseek 4.1 Flash, GLM 5.3 Flash and any other provider.
-  Their thresholds stay UNKNOWN in project-setup.md until someone reads them.
+  Their thresholds stay UNKNOWN in machine-setup.md until someone reads them.
 
 How to use it: before you give a Sol or Terra role to a builder, estimate the
 largest input that one request will reach. If it can pass 272K, either split the

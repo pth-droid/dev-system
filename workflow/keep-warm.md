@@ -8,7 +8,7 @@ This is an owner instruction, not a host default. On a host whose prompt cache
 expires (about one hour in Claude Code), a lead that resumes after the expiry
 writes its whole context again at the full write price; one request before the
 expiry costs a cache read, a small fraction of that. It applies only when
-project-setup.md records keep-warm as enabled or the owner turns it on, and the
+machine-setup.md records keep-warm as enabled or the owner turns it on, and the
 host has a wake-up tool. Otherwise skip this section.
 
 When the lead ends a turn to wait, it arms ONE wake-up shortly before the cache
