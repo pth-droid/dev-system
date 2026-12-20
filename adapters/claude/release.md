@@ -1,5 +1,5 @@
 ---
-description: Release the finished change (PR, merge, deploy, verify) and then clean up its leftovers, following the Dev System release-housekeeping skill. Use when the owner types /ship or says in plain words "ship", "ship đi", "phát hành đi", "release đi", "lên prod đi", "đưa lên máy chủ" about work that is finished in this session.
+description: Release the finished change (PR, merge, deploy, verify) and then clean up its leftovers, following the Dev System release-housekeeping skill. Use when the owner types /release or says in plain words "release", "ship", "ship đi", "phát hành đi", "release đi", "lên prod đi", "đưa lên máy chủ" about work that is finished in this session.
 argument-hint: "[plan | cleanup | <change name>]"
 ---
 

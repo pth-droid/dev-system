@@ -35,6 +35,7 @@ current remote. Then collect facts with commands:
 | Docker (this repo only) | Stopped containers and their networks by Compose project; volumes listed, never planned for removal |
 | Local main | Clean? Behind origin/main? (cleanup.md section 1) |
 | Stale worktree metadata | `git worktree prune --dry-run` |
+| Old host sessions of this repository | Every non-archived session of the host's session list whose working folder is this repository or one of its worktrees: title, last activity, whether it is mid-turn or pinned, and the worktree it owns. Read-only; also read enough of each old session (its first and last messages, and its owner requests) to write its summary (section 4, part G) |
 
 Record free disk on the repository's drive before anything.
 
@@ -88,6 +89,15 @@ parts. Each line: what it is, its proof in a few words, its size.
   A and C)
 - E. Stopped test containers and networks of this repo (volumes kept)
 - F. Local main fast-forward and stale worktree metadata
+- G. Old chats (last step, after A-F are done or declined): every host session
+  of this repository whose last activity is more than 7 days old and that is
+  not the session this sweep runs in, not mid-turn, not pinned, and not owned
+  by an item that is NOT_MERGED or KEPT or has uncommitted or ignored files of
+  value. Sessions already archived with an item in A or C are not listed again.
+  One line per chat: title, last activity date, and a brief summary of the work
+  done in it, written in the owner's language; when a chat did several things,
+  separate them with semicolons. The summary comes from reading that chat's own
+  messages, never from its title alone
 - NOT_MERGED and KEPT: listed with the reason (and the owning session, if
   any, for information), never part of an approval
 
@@ -125,6 +135,11 @@ and ask again instead of acting. Then:
   volumes, only when test-environment-policy.md section 3 holds.
 - F: fast-forward local main only if clean (cleanup.md section 1); run
   `git worktree prune` only for entries the dry run listed.
+- G: archive exactly the chats the owner confirmed in the list, one by one with
+  the host's own tool, after re-checking each is not mid-turn, not pinned and
+  not the session this sweep runs in. The owner may drop any line from the list
+  first. A chat the host refuses to archive is reported, not retried. Archiving
+  is reversible (the host can restore it); nothing is deleted.
 
 Never in this sweep: volume removal or prune, `docker system prune`, image
 prune -a, `git clean -x`, reset, stash, --force, or any change in the main
@@ -133,7 +148,7 @@ worktree beyond a clean fast-forward.
 ## 6. Report
 
 Close like a release report without the release: what was removed (paths,
-branches, IDs), what was kept and why (NOT_MERGED, KEPT, and what the owner
+branches, IDs, archived chats), what was kept and why (NOT_MERGED, KEPT, and what the owner
 declined), what a re-check changed, and free disk before and after measured the
 same way. Status: CLEANUP_COMPLETE when every approved part is done, or
 CLEANUP_PENDING with the approved items that could not be done and why.

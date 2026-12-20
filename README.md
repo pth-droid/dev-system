@@ -15,7 +15,7 @@ agents; this package tells them how to behave. A Vietnamese overview is in
 | --- | --- |
 | `dev-guardrails/` | Skill: the development method. Discovery, planning hand-off, TDD, worktree rules, verification. |
 | `release-housekeeping/` | Skill: the release method. PR, merge, deploy, ordered migrations, cleanup of test resources. |
-| `workflow/` | Runbooks for the lead agent: scope router, daily workflow, project setup, release workflow, worktree lifecycle, resource ledger. |
+| `workflow/` | Runbooks for the lead agent: scope router, daily workflow, machine and project setup, release workflow, worktree lifecycle, resource ledger. |
 | `adapters/` | Thin entry points for `/dev` (Claude Code) and `$dev` (Codex). They only point at the router. |
 | `validation/` | 20 authored scenarios (expected behaviour, not measured results) and older check fixtures. |
 | `tools/` | `regen_manifest.py` rebuilds `MANIFEST.json`. `watch-codex-job.sh` watches a running Codex builder by event (see below). `tools/usage/` holds token-usage measurement scripts. None of them is part of the package manifest. |
@@ -78,12 +78,18 @@ not cover: context, question, options and its recommendation, under 400 words.
   scratch copy and confirms a test goes red. The lead also reads the builder's whole progress log
   once and compares it with the final report.
 
-Details: [workflow/daily-workflow.md](workflow/daily-workflow.md) sections 6, 7a and 8, and
+Details: [workflow/daily-workflow.md](workflow/daily-workflow.md) sections 6 and 8, [workflow/keep-warm.md](workflow/keep-warm.md), and
 [dev-guardrails/references/verification.md](dev-guardrails/references/verification.md).
 
 The tier labels in [workflow/daily-workflow.md](workflow/daily-workflow.md) section 2 are the
-owner's preference labels, not verified model IDs. Resolve real IDs once in
-`workflow/project-setup.md`.
+owner's preference labels, not verified model IDs. Resolve real IDs once per machine in
+the filled copy of [workflow/machine-setup.md](workflow/machine-setup.md) (default
+`local/machine-setup.md`, git-ignored). Each repository's own facts go in its
+`docs/agent-workflow/project-setup.md`, from the template
+[workflow/project-setup.md](workflow/project-setup.md). This holds for the shared
+machine-wide install too: there the `/dev` adapter reads this folder's `workflow/`, and
+the lead fills a missing setup file before the first builder or test run
+([dev-router.md](workflow/dev-router.md) section 1).
 
 ## Install
 

@@ -1,7 +1,7 @@
-# Codex: reading source evidence for project-setup.md "Source qualification"
+# Codex: reading source evidence for machine-setup.md "Source qualification"
 
 Host notes only. The rules (QUALIFIED / SKIP / UNKNOWN, rotation order, no
-fallback) are in workflow/project-setup.md. Paths below are relative to the
+fallback) are in workflow/machine-setup.md. Paths below are relative to the
 Codex home folder (`~/.codex`, or the folder `CODEX_HOME` points to).
 
 ## What the runtime reports
@@ -20,7 +20,7 @@ redact the rest.
 ## Switching source
 
 How a machine switches Codex source differs (a manual `codex login`, an account
-manager, an API key) and is written in this machine's project-setup.md line
+manager, an API key) and is written in this machine's machine-setup.md line
 "How this machine switches the model source". This adapter does not name or
 depend on any particular tool. Do not decrypt a tool's stored account files to
 read them; switch to the source through the tool's own supported action, with

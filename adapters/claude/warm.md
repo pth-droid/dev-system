@@ -1,11 +1,11 @@
 ---
-description: Keep the lead session's prompt cache warm while it waits, and check work in flight at each wake-up (Dev System daily-workflow.md section 7a). Use when the owner types /warm or says in plain words "keep warm", "keep the session warm", "keep warm until 22:00", "stop keep-warm", "stop warming", "let it go cold", "is keep-warm on?", "bật giữ ấm", "giữ ấm tới 22:00", "tắt giữ ấm", "giữ ấm đang bật không", or when a message is exactly a keep-warm tick.
+description: Keep the lead session's prompt cache warm while it waits, and check work in flight at each wake-up (Dev System workflow/keep-warm.md). Use when the owner types /warm or says in plain words "keep warm", "keep the session warm", "keep warm until 22:00", "stop keep-warm", "stop warming", "let it go cold", "is keep-warm on?", "bật giữ ấm", "giữ ấm tới 22:00", "tắt giữ ấm", "giữ ấm đang bật không", or when a message is exactly a keep-warm tick.
 argument-hint: "[on | off | until HH:MM | status | tick]"
 ---
 
 Keep-warm for this session. Arguments: $ARGUMENTS
 
-Read `D:\Working\Dev system\workflow\daily-workflow.md` section 7a once per session and
+Read `D:\Working\Dev system\workflow\keep-warm.md` once per session and
 follow it. This file only says how to do it in Claude Code.
 
 Tools: `CronCreate`, `CronDelete`, `CronList` (load them with ToolSearch if they are
@@ -20,7 +20,7 @@ this session.
   2. `CronList`; delete any earlier keep-warm job with `CronDelete`.
   3. `CronCreate` a ONE-SHOT job (`recurring: false`) pinned to the minute 50 minutes
      from now, with the prompt
-     `keep-warm tick - Dev System daily-workflow.md 7a (check work in flight, one line, re-arm or stop)`.
+     `keep-warm tick - Dev System keep-warm.md (check work in flight, one line, re-arm or stop)`.
      Do not use a recurring job: it may start up to 30 minutes late, past the cache lifetime.
   4. Say one line: on, until when, next wake-up time as the tool reports it.
 - `tick` (the job fired):
@@ -30,9 +30,9 @@ this session.
   2. Otherwise send ONE message with, in parallel: the checks of work in flight (newest
      commit in the builder's worktree, last lines of its log or report file) and the next
      one-shot `CronCreate`, pinned 50 minutes after this tick's time.
-  3. Answer in one line. Act further only in the three cases section 7a lists.
+  3. Answer in one line. Act further only in the three cases keep-warm.md lists.
 - While a Codex builder launched through the plugin is in flight, watch by event instead
-  of ticks (section 7a): delete the keep-warm job, then run
+  of ticks (keep-warm.md): delete the keep-warm job, then run
   `D:\Working\Dev system\tools\watch-codex-job.sh <job> <worktree> <state-file>` as ONE
   `Bash` background command (`run_in_background: true`; set the cursor first, see the
   script header). When it ends, answer in one line naming the source ("the builder's log

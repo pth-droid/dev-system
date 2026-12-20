@@ -1,8 +1,77 @@
-# Unreleased - 2026-11-20
+# Version 4.11 - 2026-12-21
+
+Owner-requested change: the housekeeping sweep also tidies old chats.
+
+- release-housekeeping/references/housekeeping-sweep.md: new last part G. The
+  sweep lists every non-archived host session of the repository with no
+  activity for more than 7 days, each with a brief summary of the work done
+  (several tasks separated by semicolons), and archives only the ones the owner
+  confirms. Excluded: the session the sweep runs in, mid-turn, pinned, and
+  sessions that own NOT_MERGED, KEPT or uncommitted work. Section 2 (find) and
+  section 5 (clean) and section 6 (report) updated to match.
+- README.vi.md: the housekeeping list gets the new step.
+- adapters unchanged. MANIFEST.json regenerated, version 4.11.
+
+# Version 4.10.1 - 2026-11-25
+
+Owner-requested change, after /ship stopped at the PR: Claude Code 2.1.330 has
+a built-in /ship (commit, push, PR, watch CI, never merge) that takes the name,
+so the Dev System command no longer ran.
+
+- adapters/claude/ship.md renamed to adapters/claude/release.md; the command
+  is now /release. Its steps are unchanged; the description adds "release".
+- adapters/README.md: names release.md and warns not to install a command whose
+  name a host built-in already uses. README.vi.md: /ship -> /release.
+- Installed copy on this machine: ~/.claude/commands/release.md added,
+  ~/.claude/commands/ship.md removed.
+
+# Version 4.10 - 2026-11-25
+
+Owner-requested change, after a lead session in LH B2B found no filled
+project-setup.md and chose the builder model and the test environment itself.
+Cause: the machine-wide /dev adapter reads the Dev System `workflow/` folder, so
+the only project-setup.md the lead found was the blank template, and no rule
+said what to do when the filled copy is missing.
+
+- New workflow/machine-setup.md: the machine facts moved out of
+  project-setup.md (host capabilities, model pools, source qualification,
+  keep-warm). Filled once per machine at `local/machine-setup.md` in the Dev
+  System folder; `local/` is git-ignored. Lead only.
+- workflow/project-setup.md: now only one repository's facts. The filled copy
+  is `docs/agent-workflow/project-setup.md` in the repository, for the
+  repository-local and the machine-wide install alike.
+- dev-router.md 1 "Setup files": if either filled copy is missing, the lead says
+  so and fills it from evidence (daily-workflow.md 3) before the first builder
+  dispatch or test run. project-setup.md is a separate first commit in the
+  change's worktree. The lead does not choose a model, source or test
+  environment that the filled files do not record.
+- Pointers updated: daily-workflow.md 2, 3, 4, 7a and file list; dev-router.md
+  3c; keep-warm.md; long-context-pricing.md; prompts.md; adapters/README.md;
+  adapters/codex/source-qualification.md; README.md; INSTALL-HANDOFF.md 6, 7.
+
+# Version 4.9 - 2026-11-22
+
+Owner-requested changes, after the owner saw builders lose the spec more often
+since 4.8.1 (diagnosis in the lead session: the spec was buried under lead-only
+rules in the worker's context):
+
+- daily-workflow.md 6: reverses the 4.8.1 rule that a Claude sub-agent brief
+  requires /dev. No worker reads dev-router.md or daily-workflow.md; it reads
+  dev-guardrails SKILL.md and the references its task needs.
+- daily-workflow.md 6: the brief copies the full text of every AC of the task,
+  not only the AC IDs. The worker restates the ACs first and returns one line per
+  AC (met / not met / not checked, with evidence); a missing AC is a finding.
+- daily-workflow.md 7a moved to workflow/keep-warm.md, and the GPT long-context
+  prices in section 2 moved to workflow/long-context-pricing.md. daily-workflow.md
+  keeps a short pointer for each, so only the lead reads them, and only when
+  needed. References updated in adapters/claude/warm.md, README.md,
+  project-setup.md and tools/watch-codex-job.sh.
+
+Also in this version (first recorded as Unreleased on 2026-11-20):
 
 Owner-requested addition:
 
-- daily-workflow.md 2: "Long-context surcharge for GPT models". Above 272K input
+- daily-workflow.md 2 (now long-context-pricing.md): "Long-context surcharge for GPT models". Above 272K input
   tokens the whole request costs 2x on input and cache and 1.5x on output
   (Sol 6.2 and Terra 6.1 figures, checked on OpenAI's pages on 2026-11-20). It
   also records what OpenAI does not state and which providers were not checked.

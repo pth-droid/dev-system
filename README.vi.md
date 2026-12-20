@@ -111,7 +111,7 @@ Giữ tài nguyên đúng chính sách vẫn là hoàn tất housekeeping.
 
 ## Dọn tàn tích khi bạn muốn: `/housekeeping`
 
-Phần dọn của `/ship`, không có phần phát hành, cho những việc xong rồi mà chưa
+Phần dọn của `/release` (trước 4.10.1 tên là `/ship`), không có phần phát hành, cho những việc xong rồi mà chưa
 dọn. Bạn gõ `/housekeeping` (Codex: `$housekeeping`) trong thư mục của repo.
 
 1. Agent tìm tàn tích của đúng repo đó: worktree, nhánh cục bộ và trên remote,
@@ -124,7 +124,11 @@ dọn. Bạn gõ `/housekeeping` (Codex: `$housekeeping`) trong thư mục của
    khi dọn được, hoặc bạn bảo giữ. Phiên chat của worktree/nhánh cục bộ được dọn
    thì tự archive luôn, không hỏi riêng (trừ phiên đang chạy sweep và phiên
    đang làm dở).
-5. Không bao giờ xoá volume, prune Docker hay đụng vào worktree chính. Mỗi lần
+5. Bước cuối: agent liệt kê các phiên chat của repo này đã quá 1 tuần không hoạt
+   động, mỗi chat kèm tóm tắt ngắn việc đã làm (nhiều việc thì cách nhau bằng
+   dấu chấm phẩy). Bạn xác nhận (hoặc bỏ bớt dòng) rồi mới archive. Không động
+   vào phiên đang chạy, đã ghim, hoặc đang giữ worktree chưa gộp.
+6. Không bao giờ xoá volume, prune Docker hay đụng vào worktree chính. Mỗi lần
    chạy đều hỏi lại từ đầu.
 
 ## Giới hạn
