@@ -1,18 +1,18 @@
 {
   "package": "dev-system",
-  "version": "4.10.1",
+  "version": "4.11",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 16496,
-      "sha256": "6da37ae4828028c65840ca9256d7afb68757e544fcbd2cb8e3e92dd9c598a2bf"
+      "bytes": 17238,
+      "sha256": "f5c6abb7fa24fb88785c66a98c16164fd652abfa90a463c62a8f0cd8f266e0e1"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
       "sha256": "43593b9dc91fd60cea9346dca9c30194b1562c7c8abe6b81bb656c461c43dae1"
     },
     "README.vi.md": {
-      "bytes": 9214,
-      "sha256": "21896ede5505ab2705698730ad0e9dd6cca14c9e32383d25cee56391cca29b30"
+      "bytes": 9604,
+      "sha256": "50e88f9e12ed744712d82ea82617e1a71d1ae2c7219eb78e33d166fdcbcde083"
     },
     "VALIDATION.md": {
       "bytes": 6393,
@@ -167,8 +167,8 @@
       "sha256": "ea58f1c82b08bd127a095c668a54592ef387a5c7ab5ceec1db9bf6752d3069e4"
     },
     "release-housekeeping/references/housekeeping-sweep.md": {
-      "bytes": 8103,
-      "sha256": "0e34b9c1ac3da3ef0ae89e11721b945da98a543e9381b7e5dd3ac7e132c74115"
+      "bytes": 9558,
+      "sha256": "7b1d123b28091c36bd7dd4b781c668b6a92c902de868b9b0471f64fd4ecef37d"
     },
     "adapters/claude/housekeeping.md": {
       "bytes": 834,

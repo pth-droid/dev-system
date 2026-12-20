@@ -1,3 +1,17 @@
+# Version 4.11 - 2026-12-21
+
+Owner-requested change: the housekeeping sweep also tidies old chats.
+
+- release-housekeeping/references/housekeeping-sweep.md: new last part G. The
+  sweep lists every non-archived host session of the repository with no
+  activity for more than 7 days, each with a brief summary of the work done
+  (several tasks separated by semicolons), and archives only the ones the owner
+  confirms. Excluded: the session the sweep runs in, mid-turn, pinned, and
+  sessions that own NOT_MERGED, KEPT or uncommitted work. Section 2 (find) and
+  section 5 (clean) and section 6 (report) updated to match.
+- README.vi.md: the housekeeping list gets the new step.
+- adapters unchanged. MANIFEST.json regenerated, version 4.11.
+
 # Version 4.10.1 - 2026-11-25
 
 Owner-requested change, after /ship stopped at the PR: Claude Code 2.1.330 has
