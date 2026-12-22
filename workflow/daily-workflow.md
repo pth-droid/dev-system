@@ -62,6 +62,12 @@ prices, supported effort enums, or a promise of model availability.
 | Tier 2 | Opus Medium; Sonnet Xhigh; Sol 6.2 Extra High | Difficult implementation or a bounded quick investigation |
 | Tier 3 | Sonnet High; Sol 6.2 High; Terra 6.1 xHigh; Deepseek 4.1 Flash High; GLM 5.3 Flash Max | Clear, routine implementation and deterministic check execution |
 
+Provider order: in a pool that has both, use a Claude agent first and Codex
+second. This applies to builders, investigation and non-author review. Use Codex
+when no Claude model of that pool can take the task (not offered by the host, or
+out of quota), or when the owner asks for Codex. Say in one line why. The order
+never lowers the tier, and a worker already on the task keeps it.
+
 Do not hardcode labels into API/CLI arguments. Resolve actual model IDs, effort
 support, permitted tools and cost constraints from the installed host once in
 [machine-setup.md](machine-setup.md). Record the real selected settings when the

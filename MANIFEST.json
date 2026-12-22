@@ -1,10 +1,10 @@
 {
   "package": "dev-system",
-  "version": "4.11",
+  "version": "4.12",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 17238,
-      "sha256": "f5c6abb7fa24fb88785c66a98c16164fd652abfa90a463c62a8f0cd8f266e0e1"
+      "bytes": 17671,
+      "sha256": "957e55208378dd14e68ee66e4395b78e48c14161c4d7b9a5c69b82e001aa5f81"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
@@ -123,8 +123,8 @@
       "sha256": "67349bb2bdbe2b119abb45e5fcc36d49a5106b6aec590386d9c5658c076a734f"
     },
     "workflow/daily-workflow.md": {
-      "bytes": 25785,
-      "sha256": "a0b69598779b820d265ac848461e248ba4bf04ed88fa82978a2a1cbffaec9c02"
+      "bytes": 26170,
+      "sha256": "2023fd13832d091d3027103078ee6e0decc4f64021cf5f1fb667a9b4c6880d3a"
     },
     "workflow/dev-router.md": {
       "bytes": 17496,

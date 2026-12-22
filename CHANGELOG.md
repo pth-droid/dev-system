@@ -1,3 +1,13 @@
+# Version 4.12 - 2026-12-22
+
+Owner-requested change: Claude agents come before Codex.
+
+- workflow/daily-workflow.md section 2: new "Provider order" rule. In a pool
+  that has both, a Claude agent is used first and Codex second (builders,
+  investigation, non-author review). Codex is used when no Claude model of that
+  pool can take the task, or when the owner asks. Tiers are unchanged.
+- MANIFEST.json regenerated, version 4.12.
+
 # Version 4.11 - 2026-12-21
 
 Owner-requested change: the housekeeping sweep also tidies old chats.
