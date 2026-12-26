@@ -1,7 +1,11 @@
 """Run from package root with python -B -m unittest validation.test_finite."""
+from contextlib import closing
 import itertools
+import math
 from pathlib import Path
+import sqlite3
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "formal-verification" / "scripts"))
@@ -52,6 +56,33 @@ class Reachability(unittest.TestCase):
         r = check([0], lambda n: itertools.repeat(n), lambda n: True, max_edges=3)
         self.assertEqual(r.status, "limit")
 
+    def test_limits_count_distinct_starts(self):
+        r = check([0, 0], lambda n: [n], lambda n: True, max_states=1, max_edges=1)
+        self.assertEqual((r.status, r.states, r.edges), ("complete", 1, 1))
+
+    def test_check_initial_states_before_expansion(self):
+        r = check([0, 1], lambda n: [2], lambda n: n != 1, max_states=2)
+        self.assertEqual((r.status, r.path), ("violation", (1,)))
+
+    def test_predicates_run_before_merging_equal_values(self):
+        # Python considers these two representations equal.
+        def positive_sign(n):
+            return math.copysign(1, n) > 0
+
+        for starts in ([0.0, -0.0], [0.0]):
+            r = check(starts, lambda n: [-0.0], positive_sign)
+            self.assertEqual(r.status, "violation")
+            self.assertFalse(positive_sign(r.path[-1]))
+            self.assertEqual(len(r.path), 3 - len(starts))
+
+    def test_require_explicit_status(self):
+        for r in (check([0], lambda n: [], lambda n: False),
+                  check([0], lambda n: [], lambda n: True),
+                  check([0], lambda n: [1], lambda n: True, max_states=1),
+                  check([0], lambda n: [], lambda n: True, witness=lambda n: False)):
+            with self.assertRaises(TypeError):
+                bool(r)
+
     def test_bad_models(self):
         with self.assertRaises(ValueError):
             check([], lambda n: [], lambda n: True)
@@ -62,6 +93,34 @@ class Reachability(unittest.TestCase):
 
 
 class Reservation(unittest.TestCase):
+    def test_replay_on_storage(self):
+        trace = explore(False).path
+
+        def replay(guarded):
+            with tempfile.TemporaryDirectory() as tmp:
+                db = Path(tmp) / "demo.db"
+                with (closing(sqlite3.connect(db, isolation_level=None)) as a,
+                      closing(sqlite3.connect(db, isolation_level=None)) as b):
+                    a.execute("CREATE TABLE seats(held INTEGER)")
+                    a.execute("INSERT INTO seats VALUES (0)")
+                    write = "UPDATE seats SET held = held + 1"
+                    if guarded:
+                        write += " WHERE held < 1"
+                    accepted = 0
+                    for old, new in zip(trace, trace[1:]):
+                        i, = [j for j in range(2) if old[j] != new[j]]
+                        worker = (a, b)[i]
+                        if new[i] == "checked":
+                            self.assertEqual(worker.execute("SELECT held FROM seats").fetchone(), (0,))
+                        else:
+                            self.assertEqual(new[i], "held")
+                            accepted += worker.execute(write).rowcount
+                with closing(sqlite3.connect(db)) as reader:
+                    return accepted, reader.execute("SELECT held FROM seats").fetchone()[0]
+
+        self.assertEqual(replay(False), (2, 2))
+        self.assertEqual(replay(True), (1, 1))
+
     def test_schedules(self):
         # Independent oracle using two reads and two writes in every legal order.
         def holders(schedule):

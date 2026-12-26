@@ -1,51 +1,46 @@
 ---
 name: formal-verification
-description: "Choose economical verification for a specific correctness claim. Use for verification tradeoffs, invariants, exhaustive cases, protocol interleavings or proof requests. Skip routine changes with an adequate known check."
+description: "Choose cost-effective checks for invariants, exhaustive cases, concurrent actions or proof requests. Use when verification choices matter. Skip routine work with adequate evidence."
 ---
 
-# Choose evidence for one claim
+# Choose sufficient evidence at the lowest added cost
 
-Use within the existing task and evidence record. Preserve all required tests,
-independent checks, reviews and gates. This skill adds no workflow stage.
+Keep all required tests, independent checks, reviews and gates. Use the
+existing task and evidence record.
 
-1. **Set the target.** From the approved rule, name the observable failure,
-   boundary and necessary coverage. Distinguish one scenario, representative
-   cases, every case in a stated domain, and a universal guarantee. Include
-   failure paths where harm could persist. Flag ambiguous policy instead of
-   proving a guess. High impact calls for stronger evidence at the affected
-   boundary. It does not itself select a prover.
-2. **Subtract coverage.** Inspect assertions and raw results for this revision,
-   configuration, data and dependencies. Count checks already required once.
-   If they cover the target, stop adding work. Recheck only affected claims
-   when inputs change.
-3. **Filter before comparing costs.** Discard methods that cannot expose the
-   failure or meet the required coverage. Use the smallest sufficient combination
-   when claims span boundaries. The rows are alternatives, not a sequence.
+1. **Define each claim.** Name the approved rule, failure, affected boundary
+   and required coverage. Include harmful failure paths. Flag unclear policy.
+   Distinguish finding one bug from excluding all such bugs. High impact
+   warrants stronger evidence at the affected boundary.
+2. **Reuse evidence.** Inspect assertions and raw results for the candidate,
+   data, configuration and dependencies. Carry evidence forward only where
+   permitted and the diff shows unchanged relevant inputs. Record both
+   revisions. Honor exact-revision checks. If covered, stop adding work.
+3. **Filter by coverage.** Keep checks that can expose the failure and
+   meet the claim. If a claim is blocked, cover the others. Choose among
+   these alternatives without running each one.
 
-| Missing evidence | Candidate | Limit |
-| --- | --- | --- |
-| Static change or known regression | Diff, type check or focused failing-then-passing example | Only the inspected fact or case |
-| Wiring, permissions, persistence, timing | Real entry point, read-back or controlled race in a safe fixture | Observed environment and schedules |
-| Small finite rule | Enumerate real code against an independent table | All listed inputs only |
-| Broad inputs or sequences | Existing generator with an independent property and replayable failures | Samples only |
-| Every ordering in a small protocol | Exhaust reachable model states and replay critical traces on code | Modeled transitions only |
-| All inputs beyond feasible enumeration | Existing proof tool with checked contracts or a solver on the exact rule | Encoded semantics and assumptions only |
+| Claim | Candidate and scope |
+| --- | --- |
+| Static edit or known regression | Inspect the diff or reproduce the specific failure with a focused test |
+| Wiring, storage or timing | Check the real entry point, read back effects or force a race in a safe fixture |
+| Small finite rule | Check every input on real code against an independent table |
+| Representative values or sequences | Use an existing generator and independent property. Keep a replay case |
+| Safety across all orders in a small protocol | Explore all reachable model states. Replay critical traces on code |
+| Universal rule beyond enumeration | Use a checked contract or solver with matching semantics and explicit assumptions |
 
-4. **Minimize added cost.** Compare only viable plans. Include context and
-   output tokens, setup and run time, review, new dependencies and future
-   upkeep. Drop a plan if another costs no more on every dimension and less
-   on one. For tradeoffs use the user's constraint first, then prefer existing
-   maintained checks with fewer new artifacts and less measured effort.
-   Use estimates when needed and label them. Skip speculative benchmarks.
-   A maintained proof can be cheaper than new tests.
-5. **Run and stop.** For formal work only, open [the method guide](references/method.md).
-   Bound optional work before starting. Stop once sufficient, on a decisive
-   failure, or when further work cannot close the gap within budget. Preserve
-   the smallest failing case for regression. If no feasible plan suffices,
-   report the uncovered claim and least costly next step. Never downgrade
-   the claim to fit a budget.
+4. **Compare total added cost.** Count shared checks and setup once. Give
+   required runs credit for coverage without charging again. Compare tokens,
+   elapsed time, review, dependencies and upkeep. Discard plans worse on
+   one measure and no better on the others. For tradeoffs follow the user's
+   priority, then prefer maintained checks with less new work. Use measured
+   costs when available. Label estimates. One slow check can cost more than two.
+5. **Run selectively.** Open [the guide](references/method.md) only for formal
+   work. Bound optional effort before starting. Stop per claim when covered,
+   disproved or out of budget. Preserve a minimal failure for regression.
+   If no plan suffices, report the gap and cheapest useful next step.
+   Never weaken a guarantee to fit a budget.
 
-In the existing evidence row include the rule, target revision, chosen check
-and why, command/output pointer, scope, result and remaining gap. Keep long
-logs out of context. A model result alone cannot mark production behavior
-VERIFIED. Use the host's existing statuses.
+Record the rule, revision, choice and reason, command and output pointer,
+scope, result and remaining gap. Keep long logs out of context. Use existing
+statuses. A model alone cannot mark production behavior VERIFIED.

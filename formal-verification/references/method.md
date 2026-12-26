@@ -29,9 +29,11 @@ For a new model, adapt the example in a trusted scratch area. Import
 `check` from the skill's scripts directory. Do not edit installed files.
 
 - Supply all initial states in a list. Use immutable tuples with fixed field
-  types. Equal states must allow the same future behavior. Include relevant
-  history, pending work, failures and retry counts. Split steps wherever
-  another actor can intervene. State bounds and justify any omitted events.
+  types. States equal in Python must agree on the rule, witness and all
+  future behavior. Encode meaningful distinctions such as signed zero with
+  explicit tags. Include relevant history, pending work, failures and retries.
+  Split steps wherever another actor can intervene. State bounds and
+  justify any omitted events.
 - Generate every possible next state with a pure, terminating function.
   Supply a Boolean invariant and a witness predicate for the risky situation.
   Check each necessary witness separately if one observation cannot cover all.
@@ -40,10 +42,12 @@ For a new model, adapt the example in a trusted scratch area. Import
   of 10,000 states and 100,000 edges are protective limits, not confidence
   thresholds. Use an external timeout for slow callbacks. Execute reviewed
   local code only.
-- Inspect `result.status` explicitly. Only `complete` means the queue emptied,
-  every reachable state satisfied the invariant and any supplied witness
-  was reached. Cycles are covered by revisiting equal states only once.
-  This checks safety, not progress, fairness or deadlock freedom.
+- Read `result.status`. Using a result as a Boolean raises an error.
+  Only `complete` means the queue emptied, every reachable state satisfied
+  the invariant and any supplied witness was reached. The checker expands
+  each distinct state once. It checks safety. For eventual progress, use a
+  liveness check under explicit scheduling assumptions. A terminal state
+  alone says nothing about whether a deadlock was intended.
   `violation` gives a shortest state path. Check whether it is feasible
   in code before reporting a product defect. `unreached`, `limit`, errors
   and timeouts give no positive assurance. In automated tests fail on
@@ -64,5 +68,8 @@ whether the assumptions and the negated rule can both hold.
   Record tool version, parameters and exact verified units.
 - Unknown, skipped obligations and resource exhaustion remain open. Keep
   narrower valid evidence separate. If a proof is required, retain that
-  gap even when tests pass. A hand translation needs a correspondence check
-  against the real code. Revisit it when semantics change.
+  gap even when tests pass.
+- Trace the real caller. Check that it uses the verified code, supplies the
+  required inputs and preserves the result. For a separate model or hand
+  translation, compare each relevant step with the implementation. Revisit
+  the comparison when semantics change.

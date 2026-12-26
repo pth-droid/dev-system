@@ -2,10 +2,11 @@
 
 - Added the optional [formal-verification skill](formal-verification/SKILL.md)
   to select the least costly sufficient evidence for a claim. It includes a
-  small Python safety checker and a worked example. No new mandatory checks,
+  small Python safety checker and worked examples. No new mandatory checks,
   routing, installation or release changes.
 - Added [research and validation](validation/formal-verification.md) and
-  regression tests. Regenerated MANIFEST.json for 4.13.
+  regression tests with a SQLite replay and an optional solver example.
+  Regenerated MANIFEST.json for 4.13.
 
 # Version 4.12 - 2026-12-22
 
