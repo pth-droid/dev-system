@@ -1,4 +1,6 @@
-# Dev System v4.8.1
+# Dev System
+
+Xem phiên bản hiện tại trong [MANIFEST.json](MANIFEST.json).
 
 Bản này thay thế bộ v3 và bản 4.0 (xem [CHANGELOG.md](CHANGELOG.md)). Giữ hai skill phương pháp: `dev-guardrails`
 và `release-housekeeping`. Phân loại scope, giao việc và ba tier vẫn nằm
@@ -137,6 +139,6 @@ dọn. Bạn gõ `/housekeeping` (Codex: `$housekeeping`) trong thư mục của
 Xem [VALIDATION.md](VALIDATION.md). Chưa chạy trên repo/host/Docker của bạn;
 20 tình huống agent trong gói là bộ kỳ vọng, chưa phải benchmark đã chạy.
 File tự chứa `INSTALL-DEV-SYSTEM.md` và các ZIP dựng cho 4.0 chưa được dựng lại;
-cài 4.8.1 từ thư mục này. Script theo dõi theo sự kiện mới chạy thật
+cài bản hiện tại từ thư mục này. Script theo dõi theo sự kiện mới chạy thật
 một lần (một job Codex, LH-ERP 19/11/2026) ở dạng trước; dạng 5 phút / 40 phút và quy tắc
 "builder yếu hơn hỏi lead" chưa chạy thật.

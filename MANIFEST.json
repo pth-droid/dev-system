@@ -3,16 +3,16 @@
   "version": "4.13",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 18159,
-      "sha256": "918aca193b42d6b2d221697eeb0f56d0e9afd3cb3f755a70f0e71981f4cb7193"
+      "bytes": 18306,
+      "sha256": "6f74a11ccc141cc59c99af996c3cb081c603b6d0ff6ba3ca68d015cf440bfbf2"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
       "sha256": "43593b9dc91fd60cea9346dca9c30194b1562c7c8abe6b81bb656c461c43dae1"
     },
     "README.vi.md": {
-      "bytes": 9604,
-      "sha256": "50e88f9e12ed744712d82ea82617e1a71d1ae2c7219eb78e33d166fdcbcde083"
+      "bytes": 9679,
+      "sha256": "bf58e90f1e14472d5488fffa5a48b0a5d27c3c456c65413c6f91fa8ed31ca004"
     },
     "VALIDATION.md": {
       "bytes": 6393,
