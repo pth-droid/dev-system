@@ -1,18 +1,18 @@
 {
   "package": "dev-system",
-  "version": "4.12",
+  "version": "4.13",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 17671,
-      "sha256": "957e55208378dd14e68ee66e4395b78e48c14161c4d7b9a5c69b82e001aa5f81"
+      "bytes": 18306,
+      "sha256": "6f74a11ccc141cc59c99af996c3cb081c603b6d0ff6ba3ca68d015cf440bfbf2"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
       "sha256": "43593b9dc91fd60cea9346dca9c30194b1562c7c8abe6b81bb656c461c43dae1"
     },
     "README.vi.md": {
-      "bytes": 9604,
-      "sha256": "50e88f9e12ed744712d82ea82617e1a71d1ae2c7219eb78e33d166fdcbcde083"
+      "bytes": 9679,
+      "sha256": "bf58e90f1e14472d5488fffa5a48b0a5d27c3c456c65413c6f91fa8ed31ca004"
     },
     "VALIDATION.md": {
       "bytes": 6393,
@@ -193,6 +193,38 @@
     "workflow/long-context-pricing.md": {
       "bytes": 2337,
       "sha256": "c6ecc1ca403e7f9275d065b6aa577dcf8244d952165dfca70a2be010c5a01736"
+    },
+    "formal-verification/agents/openai.yaml": {
+      "bytes": 238,
+      "sha256": "579282be6ca50fc58240c6b4850b2d6860f0e04ba6bbf796d467a973a6c04701"
+    },
+    "formal-verification/references/method.md": {
+      "bytes": 4439,
+      "sha256": "43c2bd8717c4e3b7a91a1e09b8b507b68de3ac088da8c9461e2e138d2449b813"
+    },
+    "formal-verification/scripts/example.py": {
+      "bytes": 889,
+      "sha256": "df1db1dfe7af0b1ed05416c62e9facd1bbbc1a5b962fd373040a763e3b067ad7"
+    },
+    "formal-verification/scripts/finite.py": {
+      "bytes": 2511,
+      "sha256": "6c9ea18132cfc9ea8b3cc88fdcf189c83c341fb891e37f3b6500cd0938f6f356"
+    },
+    "formal-verification/SKILL.md": {
+      "bytes": 2891,
+      "sha256": "6fecee56bcef88b045f37a3ced24664f32c15fb01871b0585c467a0d5a7c2aa7"
+    },
+    "validation/formal-verification.md": {
+      "bytes": 8098,
+      "sha256": "ccd6db16bb6588f070993c03e3086c63a79391459bfbc9bd922f692c8b126000"
+    },
+    "validation/test_finite.py": {
+      "bytes": 6684,
+      "sha256": "ceaad7684636487477465ba3c382985940a6b6d5a1463474ae0c235a54c87bae"
+    },
+    "validation/reservation.smt2": {
+      "bytes": 425,
+      "sha256": "a1e8f281a57f89ee558f00365c885be9ddf41c638b39a88cea9980a5e60359dd"
     }
   }
 }

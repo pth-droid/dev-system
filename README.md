@@ -1,6 +1,8 @@
 # Dev System
 
-Version 4.8.1. A set of written rules and runbooks for AI coding agents (Claude Code, Codex)
+See [MANIFEST.json](MANIFEST.json) for the current package version.
+
+Dev System provides rules and runbooks for AI coding agents (Claude Code, Codex)
 that do day-to-day software changes: how to size a request, who does what, how to prove the
 work, and how to release and clean up afterwards.
 
@@ -14,6 +16,7 @@ agents; this package tells them how to behave. A Vietnamese overview is in
 | Path | What it is |
 | --- | --- |
 | `dev-guardrails/` | Skill: the development method. Discovery, planning hand-off, TDD, worktree rules, verification. |
+| [formal-verification](formal-verification/SKILL.md) | Optional companion for choosing checks. Includes a finite-state example and [validation results](validation/formal-verification.md). Available by source path, outside the standard install. |
 | `release-housekeeping/` | Skill: the release method. PR, merge, deploy, ordered migrations, cleanup of test resources. |
 | `workflow/` | Runbooks for the lead agent: scope router, daily workflow, machine and project setup, release workflow, worktree lifecycle, resource ledger. |
 | `adapters/` | Thin entry points for `/dev` (Claude Code) and `$dev` (Codex). They only point at the router. |
@@ -21,7 +24,7 @@ agents; this package tells them how to behave. A Vietnamese overview is in
 | `tools/` | `regen_manifest.py` rebuilds `MANIFEST.json`. `watch-codex-job.sh` watches a running Codex builder by event (see below). `tools/usage/` holds token-usage measurement scripts. None of them is part of the package manifest. |
 | `MANIFEST.json` | Byte count and SHA-256 of every package file (except itself). |
 
-The method lives in the two skills. Routing and delegation live in `workflow/`, so the
+The two core skills and the optional companion contain the methods. Routing and delegation live in `workflow/`, so the
 skills stay free of model names and tiers.
 
 ## How a change flows
@@ -98,22 +101,23 @@ The package is a source directory. Do not copy it as one folder into a repositor
 1. Read [INSTALL-HANDOFF.md](INSTALL-HANDOFF.md). It describes the repository-local install,
    the backup rules and the report an installing agent must give.
 2. Install each skill folder whole, with its own `SKILL.md` at the root and all
-   `references/`, `assets/` and `agents/` files.
+   `references/`, `scripts/`, `assets/` and `agents/` files.
 3. Install only the adapter for the host in use. Claude Code: copy `adapters/claude/dev.md`
    to `.claude/commands/dev.md`. Codex: copy `adapters/codex/dev/` to
    `.agents/skills/dev/`. Details are in [adapters/README.md](adapters/README.md).
 4. Point the adapter at the real location of `workflow/dev-router.md` if it is not
    `docs/agent-workflow/`.
 
-Check package integrity before installing:
+Before installation, run this read-only check from the package root.
 
 ```bash
-python -X utf8 tools/regen_manifest.py . 4.8.1
-git diff --stat MANIFEST.json
+python -X utf8 tools/regen_manifest.py . --check
 ```
 
-An unchanged `MANIFEST.json` means the files match their recorded hashes. Hashes show
-integrity, not who published the files.
+Continue only if the command exits with code 0 and prints `check PASS`.
+It checks listed files and internal links without rewriting `MANIFEST.json`.
+If it fails, stop and investigate the difference. Regenerating the manifest
+can hide the problem. This check cannot confirm who published the files.
 
 ## Status and limits
 

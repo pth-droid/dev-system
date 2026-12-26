@@ -1,0 +1,18 @@
+(set-logic QF_LIA)
+(declare-const capacity Int)
+(declare-const held Int)
+(declare-const request Int)
+(assert (and (<= 0 held) (<= held capacity) (> request 0)))
+(define-fun overbooked () Bool (> (+ held request) capacity))
+
+(push 1)
+(assert (<= request (- capacity held)))
+(check-sat)
+(assert overbooked)
+(check-sat)
+(pop 1)
+
+(assert (<= request capacity))
+(assert overbooked)
+(check-sat)
+(get-value (capacity held request))
