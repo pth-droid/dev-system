@@ -195,8 +195,8 @@
       "sha256": "c6ecc1ca403e7f9275d065b6aa577dcf8244d952165dfca70a2be010c5a01736"
     },
     "formal-verification/agents/openai.yaml": {
-      "bytes": 242,
-      "sha256": "412a5fc0adf81fb861976d27486cb272f02b8858332bc38805f84a8a5c65f419"
+      "bytes": 238,
+      "sha256": "579282be6ca50fc58240c6b4850b2d6860f0e04ba6bbf796d467a973a6c04701"
     },
     "formal-verification/references/method.md": {
       "bytes": 4046,
