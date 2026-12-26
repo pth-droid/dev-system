@@ -14,6 +14,7 @@ agents; this package tells them how to behave. A Vietnamese overview is in
 | Path | What it is |
 | --- | --- |
 | `dev-guardrails/` | Skill: the development method. Discovery, planning hand-off, TDD, worktree rules, verification. |
+| [formal-verification](formal-verification/SKILL.md) | Optional companion for choosing checks. Includes a finite-state example and [validation results](validation/formal-verification.md). Available by source path, outside the standard install. |
 | `release-housekeeping/` | Skill: the release method. PR, merge, deploy, ordered migrations, cleanup of test resources. |
 | `workflow/` | Runbooks for the lead agent: scope router, daily workflow, machine and project setup, release workflow, worktree lifecycle, resource ledger. |
 | `adapters/` | Thin entry points for `/dev` (Claude Code) and `$dev` (Codex). They only point at the router. |
@@ -21,7 +22,7 @@ agents; this package tells them how to behave. A Vietnamese overview is in
 | `tools/` | `regen_manifest.py` rebuilds `MANIFEST.json`. `watch-codex-job.sh` watches a running Codex builder by event (see below). `tools/usage/` holds token-usage measurement scripts. None of them is part of the package manifest. |
 | `MANIFEST.json` | Byte count and SHA-256 of every package file (except itself). |
 
-The method lives in the two skills. Routing and delegation live in `workflow/`, so the
+The two core skills and the optional companion contain the methods. Routing and delegation live in `workflow/`, so the
 skills stay free of model names and tiers.
 
 ## How a change flows

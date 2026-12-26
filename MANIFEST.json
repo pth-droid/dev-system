@@ -1,10 +1,10 @@
 {
   "package": "dev-system",
-  "version": "4.12",
+  "version": "4.13",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 17671,
-      "sha256": "957e55208378dd14e68ee66e4395b78e48c14161c4d7b9a5c69b82e001aa5f81"
+      "bytes": 18106,
+      "sha256": "ee219af94f439551ecb114765aed14e8adfa12526e0a34492e6f51f36e349035"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
@@ -193,6 +193,34 @@
     "workflow/long-context-pricing.md": {
       "bytes": 2337,
       "sha256": "c6ecc1ca403e7f9275d065b6aa577dcf8244d952165dfca70a2be010c5a01736"
+    },
+    "formal-verification/agents/openai.yaml": {
+      "bytes": 242,
+      "sha256": "412a5fc0adf81fb861976d27486cb272f02b8858332bc38805f84a8a5c65f419"
+    },
+    "formal-verification/references/method.md": {
+      "bytes": 4046,
+      "sha256": "0c0ffbe65072e79c9f9f19a89bf6240c6f66475010caf27cc8c3466b651645b6"
+    },
+    "formal-verification/scripts/example.py": {
+      "bytes": 889,
+      "sha256": "df1db1dfe7af0b1ed05416c62e9facd1bbbc1a5b962fd373040a763e3b067ad7"
+    },
+    "formal-verification/scripts/finite.py": {
+      "bytes": 2148,
+      "sha256": "9bd76910098c47e9f5414d129ea860c7c2025887e6f6df559462088dafb8bcb3"
+    },
+    "formal-verification/SKILL.md": {
+      "bytes": 3428,
+      "sha256": "100a734ec4a073e2b75d93ee53e535f1f56535ca8b806c6052ffa20ca827680b"
+    },
+    "validation/formal-verification.md": {
+      "bytes": 4255,
+      "sha256": "d5b4b0857fed57dbc5e2b5c6b7d24105cc8b7ffa3328cb44550b30b108e69fc4"
+    },
+    "validation/test_finite.py": {
+      "bytes": 3927,
+      "sha256": "43d17d4698bc184c64d0f31d28e5e46f80fc4f02196f6887cd7d96e2d68dc07d"
     }
   }
 }

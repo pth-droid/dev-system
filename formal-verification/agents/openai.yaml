@@ -1,0 +1,4 @@
+interface:
+  display_name: "Formal Verification"
+  short_description: "Choose the least costly check that covers the risk"
+  default_prompt: "Use $formal-verification to choose and run the least costly sufficient checks for this change."

@@ -1,3 +1,12 @@
+# Version 4.13 - 2026-12-26
+
+- Added the optional [formal-verification skill](formal-verification/SKILL.md)
+  to select the least costly sufficient evidence for a claim. It includes a
+  small Python safety checker and a worked example. No new mandatory checks,
+  routing, installation or release changes.
+- Added [research and validation](validation/formal-verification.md) and
+  regression tests. Regenerated MANIFEST.json for 4.13.
+
 # Version 4.12 - 2026-12-22
 
 Owner-requested change: Claude agents come before Codex.
