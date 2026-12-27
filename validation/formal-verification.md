@@ -24,7 +24,40 @@ This is an optional method. The standard install and workflow are unchanged.
   explains the solver interface and its logical theories. The experiment
   below uses mathematical integers and a search for a counterexample.
 
-## Checker observations
+## 4.15 reliability checks, 2026-12-27
+
+Run `python -B -m unittest discover -s validation` at the package root.
+The suite now has 24 tests. It needs Python and SQLite from its standard
+library. The skill itself still runs without SQLite.
+
+- The 4.14 checker accepted `("idle", "idle")` as the collection of starts,
+  then reported one state and zero transitions as complete. Wrap each
+  initial state in a nonempty list, for example `[("idle", "idle")]`.
+  Callers that supplied tuples as the outer container must migrate. The
+  bundled model also rejects missing phases and wrong state shapes.
+- If the first state over the storage cap breaks the rule, the checker
+  returns the counterexample without storing another key. Otherwise it
+  reports a limit. It never credits an unexamined transition.
+- The SQLite replay reads each write from the other connection. For a
+  one-seat policy, counts 0, 1, 2 diverge at the second write. Counts
+  0, 1, 1 match that run. A Boolean success flag cannot stand in for a count.
+  The policy compares actual effects, independently of the scheduling model.
+- The tests caught all 32 deliberate faults tried in isolated copies,
+  including an extra edge, zero and Boolean limits, missing start validation
+  and ignoring witness checks on equal arrivals. This is a one-off sample.
+- An independent check compared first mismatch locations across 41,472
+  traces of four observations on all directed graphs with three vertices.
+  All agreed. The four-vertex shortest-path comparison also passed again.
+- Run `python -B formal-verification/scripts/example.py --format plain`
+  for the four actions or select `--format mermaid` for the diagram source.
+  The rendered example showed five states linked in order. It illustrates
+  one failure path and omits the other schedules.
+
+The entry instructions are unchanged. No additional tool or check is
+required on ordinary tasks. The figures below for timings and text size
+describe the earlier revision.
+
+## 4.13 checker observations
 
 Run `python -B -m unittest validation.test_finite` from the package root.
 Eleven tests passed on Windows with Python 3.14.4. The suite compares the checker

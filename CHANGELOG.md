@@ -1,3 +1,12 @@
+# Version 4.15 - 2026-12-27
+
+- The finite checker requires a nonempty list of initial states. Wrap a
+  single tuple in a list. It now reports a known violation at the state cap.
+- Added optional trace comparison, a plain-language or Mermaid view of the
+  reservation failure, and guidance on linking a model to the checked code.
+- Extended [validation](validation/formal-verification.md) and regenerated
+  MANIFEST.json. No additional runtime dependency or workflow change.
+
 # Version 4.14 - 2026-12-27
 
 Owner-requested change: a claude.ai account can load this repository as a
