@@ -1,0 +1,11 @@
+{
+  "name": "dev-system",
+  "owner": { "name": "pth-droid" },
+  "plugins": [
+    {
+      "name": "dev-system",
+      "source": "./",
+      "description": "Dev System workflow and skills for AI coding agents."
+    }
+  ]
+}
