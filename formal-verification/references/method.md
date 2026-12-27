@@ -44,6 +44,8 @@ Adapt [the example](../scripts/example.py) in a trusted scratch area.
   and timeouts as inconclusive. Fail tests on unexpected results.
 - For stuck states, distinguish intended termination from a missing action.
   Eventual progress needs a liveness check with explicit scheduling assumptions.
+  For progress, protocol deadlocks or an existing spec, consider [TLC](tla.md).
+  A known retry order often needs only a regression on real code.
 
 ## Compare with the implementation
 

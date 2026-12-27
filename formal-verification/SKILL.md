@@ -1,6 +1,6 @@
 ---
 name: formal-verification
-description: "Choose cost-effective checks for invariants, exhaustive cases, concurrent actions or proof requests. Use when verification choices matter. Skip routine work with adequate evidence."
+description: "Choose cost-effective checks for invariants, exhaustive cases, concurrency, eventual progress, TLA+/TLC or proof requests. Use when verification choices matter. Skip routine work with adequate evidence."
 ---
 
 # Choose sufficient evidence at the lowest added cost
@@ -27,6 +27,7 @@ existing task and evidence record.
 | Small finite rule | Check every input on real code against an independent table |
 | Representative values or sequences | Use an existing generator and independent property. Keep a replay case |
 | Safety across all orders in a small protocol | Explore all reachable model states. Replay critical traces on code |
+| Eventual completion, deadlocks or a maintained TLA+ protocol | Consider [TLA+ and TLC](references/tla.md) for a small model when cheaper checks leave a gap |
 | Universal rule beyond enumeration | Use a checked contract or solver with matching semantics and explicit assumptions |
 
 4. **Compare total added cost.** Count shared checks and setup once. Give

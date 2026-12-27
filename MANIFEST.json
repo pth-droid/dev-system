@@ -1,10 +1,10 @@
 {
   "package": "dev-system",
-  "version": "4.15",
+  "version": "4.16",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 19675,
-      "sha256": "ef037d338f57988e2cb9fecf41256cb8a7976c13ccfa07873094c4cd27f1197d"
+      "bytes": 20203,
+      "sha256": "778e4d2a7aaa427ca5cf8fccb31334c707171e8d20b12115b7658733509ecaa9"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
@@ -199,8 +199,8 @@
       "sha256": "579282be6ca50fc58240c6b4850b2d6860f0e04ba6bbf796d467a973a6c04701"
     },
     "formal-verification/references/method.md": {
-      "bytes": 4502,
-      "sha256": "342c5618daf0c01e08b92f62ff683ae0ead4c137fad3de7f0cc065d60d65dbf8"
+      "bytes": 4648,
+      "sha256": "468e758632d7ed047393365bd4dc523f2a6301f2597ac649fa509a7b44e136a4"
     },
     "formal-verification/scripts/example.py": {
       "bytes": 2032,
@@ -211,12 +211,12 @@
       "sha256": "f6da7bbdbf0129e0244f374ee19a0c2d77e1a99249b220c0ba42ec2627b5eb8f"
     },
     "formal-verification/SKILL.md": {
-      "bytes": 2891,
-      "sha256": "6fecee56bcef88b045f37a3ced24664f32c15fb01871b0585c467a0d5a7c2aa7"
+      "bytes": 3073,
+      "sha256": "7bdf6fab5a36e3d59e46b2a1fd86e690cd4b3bb77c8eeb861f5c0e295e37c01f"
     },
     "validation/formal-verification.md": {
-      "bytes": 10084,
-      "sha256": "0c9ac76ab411499b44c30abc0cec740fc4cb81fdb27c3a9e5e3cad46337045f6"
+      "bytes": 12348,
+      "sha256": "89aec558ddba634cdf04cfbec2f523ef483dbeacb5a324f6a6d159e64282bd6d"
     },
     "validation/test_finite.py": {
       "bytes": 12805,
@@ -245,6 +245,26 @@
     "adapters/claude-plugin/release/SKILL.md": {
       "bytes": 2896,
       "sha256": "67a61e0c9cf936e407f32dd2ccada3c86874e87cad69fb5fdb868717a01ae5d7"
+    },
+    "formal-verification/assets/OrderSync.tla": {
+      "bytes": 1157,
+      "sha256": "62b5a50c7d8b9a8643f477ea7ebb024c7cd7398edb3208d488567cfbdccd311f"
+    },
+    "formal-verification/references/tla.md": {
+      "bytes": 4715,
+      "sha256": "2ccf05ffd3f881ed40f6e99d8d4ab48cb26a8e11fd5974c6fd9357f6d04af92a"
+    },
+    "formal-verification/scripts/tlc.py": {
+      "bytes": 9747,
+      "sha256": "3e03e48d240d4972bad97a0b7588008ffdb2bb2f0bc9e2b5f6ca43cb5b003bb6"
+    },
+    "validation/Seat.tla": {
+      "bytes": 758,
+      "sha256": "6383c339196331c2cfe54f7cdd0fe4fe6247955ea5b7f51e53d35c609f7d0bda"
+    },
+    "validation/test_tlc.py": {
+      "bytes": 9252,
+      "sha256": "8253cff249584f281504d543f4236c16f39909a93ef0300e574923fd664df1a0"
     }
   }
 }
