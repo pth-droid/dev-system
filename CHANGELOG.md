@@ -1,3 +1,19 @@
+# Version 4.14 - 2026-12-27
+
+Owner-requested change: a claude.ai account can load this repository as a
+plugin and sync it from GitHub, so cloud sessions can use the Dev System.
+
+- Added `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`.
+  They point at the existing skill folders; nothing is duplicated. The plugin
+  has no `version`, so in Claude Code each commit counts as an update.
+- Added `adapters/claude-plugin/` with the `dev`, `release` and
+  `housekeeping` entries. They match the command adapters, with paths relative
+  to the package. The `dev` and `housekeeping` entries do not set
+  `disable-model-invocation`, because in a project chat Claude opens the entry
+  itself; their descriptions limit use to an owner request.
+- No change to routing, skills, workflow or the install on the owner's PC.
+  `/warm` and the filled machine setup are not part of the plugin.
+
 # Version 4.13 - 2026-12-26
 
 - Added the optional [formal-verification skill](formal-verification/SKILL.md)

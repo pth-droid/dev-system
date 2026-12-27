@@ -1,10 +1,10 @@
 {
   "package": "dev-system",
-  "version": "4.13",
+  "version": "4.14",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 18306,
-      "sha256": "6f74a11ccc141cc59c99af996c3cb081c603b6d0ff6ba3ca68d015cf440bfbf2"
+      "bytes": 19200,
+      "sha256": "e0b4a7847e6ce2e32e773dfaca0096b202ccf811dfbf3ff3a0d1a639664f3b0b"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
@@ -19,8 +19,8 @@
       "sha256": "0406e103c6755b9bfa2fe54cd0a49cf5a726a66144ffc890d86ab9492aa1b6b0"
     },
     "adapters/README.md": {
-      "bytes": 3073,
-      "sha256": "3f4c16d92fabdfd661617ceeeabd079a3ef30267757d3dbe6be5893cbcdd426b"
+      "bytes": 3295,
+      "sha256": "b91b6915bfab2037fefcfcc1b71f8eb6a70fff8885ad84edca0b08cf6340b81d"
     },
     "adapters/claude/dev.md": {
       "bytes": 845,
@@ -225,6 +225,26 @@
     "validation/reservation.smt2": {
       "bytes": 425,
       "sha256": "a1e8f281a57f89ee558f00365c885be9ddf41c638b39a88cea9980a5e60359dd"
+    },
+    ".claude-plugin/marketplace.json": {
+      "bytes": 221,
+      "sha256": "3bc3ff54c95e08d481610320e3ad702d0ab13e483292a95c694df74cdc105047"
+    },
+    ".claude-plugin/plugin.json": {
+      "bytes": 426,
+      "sha256": "d357807be20dad7facdf74bd69e5de61f42bd53134719c627681ee4a3c75ce96"
+    },
+    "adapters/claude-plugin/dev/SKILL.md": {
+      "bytes": 979,
+      "sha256": "b874f3ee745bbf8d89a526cf0afade8c35c5baf47611f4a019ab6fa7d87e86ee"
+    },
+    "adapters/claude-plugin/housekeeping/SKILL.md": {
+      "bytes": 919,
+      "sha256": "c3ba312e7beb08812e8a531f68cbafa58de2da034c3bb57f1a01a4a5670610a2"
+    },
+    "adapters/claude-plugin/release/SKILL.md": {
+      "bytes": 2896,
+      "sha256": "67a61e0c9cf936e407f32dd2ccada3c86874e87cad69fb5fdb868717a01ae5d7"
     }
   }
 }

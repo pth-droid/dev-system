@@ -119,6 +119,13 @@ It checks listed files and internal links without rewriting `MANIFEST.json`.
 If it fails, stop and investigate the difference. Regenerating the manifest
 can hide the problem. This check cannot confirm who published the files.
 
+### As a plugin (cloud sessions)
+
+The repository is also a plugin marketplace (`.claude-plugin/`). On claude.ai, open
+Customize > Plugins, add the marketplace `pth-droid/dev-system`, add the `dev-system` plugin
+and turn on "Sync automatically". Merges to `main` then reach the account. Do not also install
+the plugin on a machine that already has the skills installed; each entry would appear twice.
+
 ## Status and limits
 
 - Checked: internal Markdown links resolve and `MANIFEST.json` matches the files.

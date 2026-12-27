@@ -1,0 +1,12 @@
+{
+  "name": "dev-system",
+  "description": "Dev System: the dev, release and housekeeping entries, their workflow runbooks, and the dev-guardrails, release-housekeeping and formal-verification skills.",
+  "skills": [
+    "./adapters/claude-plugin/dev",
+    "./adapters/claude-plugin/release",
+    "./adapters/claude-plugin/housekeeping",
+    "./dev-guardrails",
+    "./release-housekeeping",
+    "./formal-verification"
+  ]
+}

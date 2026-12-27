@@ -37,6 +37,10 @@ to the workflow router, and the repo version expects
 `docs/agent-workflow/dev-router.md` in the project. Linking it would make `/dev`
 fail in projects that lack that folder.
 
+`claude-plugin/` holds the same `dev`, `release` and `housekeeping` entries as
+skills for the plugin in `.claude-plugin/`, with paths relative to the package.
+When a file in `claude/` changes, make the same change there.
+
 `codex/source-qualification.md` is a reference note, not an installable
 skill: it says where Codex reports the model list and the credit state that
 machine-setup.md "Source qualification" needs. It names no account-switching
