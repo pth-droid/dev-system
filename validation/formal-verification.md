@@ -50,6 +50,11 @@ No project needs Java to use the Python checker.
   key kept one row but the worker still retried when it received no success
   on conflict. Acknowledging the existing row finished with one copy. This
   exercise compared finite prefixes only. It says nothing about a live service.
+- An independent two-boat model exposed a stale configuration setting,
+  missed choices under random sampling and a repeated action name in a
+  stuttering trace. The runner now checks supplied names and values with
+  TLC, blocks common sampling operators and reads the loop type from the log.
+  A declared but unused option still needs a sensitivity check.
 - TLC by itself returned zero on an empty initial state set and a constant
   check in the trials. The runner rejects both. Coverage and a successful
   temporal run still cannot detect a wrong abstraction, assumptions that

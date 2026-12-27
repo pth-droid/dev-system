@@ -48,9 +48,13 @@ Check these controls when adapting the example. Change `--out` each time.
 1. Name the rule independently. Bound the actors, keys, retries and failures.
    Model a loop for repeated retries. A retry cap can hide an infinite loop.
    Map each action to real code. Split at transaction and interruption points.
-   Assign every next-state variable or use `UNCHANGED`.
+   Assign every next-state variable or use `UNCHANGED`. Enumerate possible
+   values with `\in`. A single choice or random sample can hide a bug.
+   The runner rejects common sampling and early-stop names even in comments.
 2. Use one standalone `Module.tla` with `Spec`, standard modules and simple
    names. Set Boolean or natural constants with `--set Name=value`.
+   The generated `*_Settings.tla` checks those names and values. Confirm
+   the settings actually affect the rule. TLC can also override definitions.
    Declare valid terminal states explicitly like `Done`. A self-loop on
    every state can hide deadlocks. Keep the default deadlock check.
 3. Use `--invariant` for state rules and at most one `--property` for a
@@ -68,7 +72,9 @@ Check these controls when adapting the example. Change `--out` each time.
 6. Read `result.json`, the saved model, `Run.cfg` and `tlc.log`. Only
    `complete` (exit 0) supports the checks in this finite model under its
    assumptions. Inspect `trace.json` on `violation` (1), including the loop
-   or stuttering step. Treat `unreached`, `limit`, setup or tool errors (2)
+   or stuttering step. Use `loop` in the result and confirm in the log.
+   A stuttering trace can repeat the preceding action name in JSON.
+   Treat `unreached`, `limit`, setup or tool errors (2)
    and missing evidence as inconclusive. Never infer success from JVM exit alone.
 7. Link the evidence, exact revisions and assumptions in the current record.
    [Replay](method.md) critical steps, including durable effects. Record any

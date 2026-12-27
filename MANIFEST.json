@@ -3,8 +3,8 @@
   "version": "4.16",
   "files": {
     "CHANGELOG.md": {
-      "bytes": 20203,
-      "sha256": "778e4d2a7aaa427ca5cf8fccb31334c707171e8d20b12115b7658733509ecaa9"
+      "bytes": 20411,
+      "sha256": "b87d6cd027e4a1b5decff9cb7af8d59628dd1262f2d0a9767c884e8d0ac2cb21"
     },
     "INSTALL-HANDOFF.md": {
       "bytes": 8554,
@@ -215,8 +215,8 @@
       "sha256": "7bdf6fab5a36e3d59e46b2a1fd86e690cd4b3bb77c8eeb861f5c0e295e37c01f"
     },
     "validation/formal-verification.md": {
-      "bytes": 12348,
-      "sha256": "89aec558ddba634cdf04cfbec2f523ef483dbeacb5a324f6a6d159e64282bd6d"
+      "bytes": 12705,
+      "sha256": "09025a69f889e4a7b63bf876b2bf4c5488bdadbe3793c8fb861f637c568aafd5"
     },
     "validation/test_finite.py": {
       "bytes": 12805,
@@ -251,20 +251,20 @@
       "sha256": "62b5a50c7d8b9a8643f477ea7ebb024c7cd7398edb3208d488567cfbdccd311f"
     },
     "formal-verification/references/tla.md": {
-      "bytes": 4715,
-      "sha256": "2ccf05ffd3f881ed40f6e99d8d4ab48cb26a8e11fd5974c6fd9357f6d04af92a"
+      "bytes": 5152,
+      "sha256": "2208a741e71fcc624a4dced3109bd65b1312307d0306b58808b5c7f685c4fd3a"
     },
     "formal-verification/scripts/tlc.py": {
-      "bytes": 9747,
-      "sha256": "3e03e48d240d4972bad97a0b7588008ffdb2bb2f0bc9e2b5f6ca43cb5b003bb6"
+      "bytes": 10882,
+      "sha256": "06f9b29686bcae58f60ba73dc08f6987cf68dea96c344431ac7f679dcebad46c"
     },
     "validation/Seat.tla": {
       "bytes": 758,
       "sha256": "6383c339196331c2cfe54f7cdd0fe4fe6247955ea5b7f51e53d35c609f7d0bda"
     },
     "validation/test_tlc.py": {
-      "bytes": 9252,
-      "sha256": "8253cff249584f281504d543f4236c16f39909a93ef0300e574923fd664df1a0"
+      "bytes": 10157,
+      "sha256": "77b8f573231401d9f00ee033249d43ab8e639fb9349e119961246b612e1d2c38"
     }
   }
 }

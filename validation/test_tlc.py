@@ -92,6 +92,15 @@ class Execution(unittest.TestCase):
                 self.invoke(ORDER, *args, expected="error")
                 self.assertFalse((self.root / "evidence").exists())
 
+    def test_sampling_or_stopping_cannot_support_exhaustive_results(self):
+        path = self.root / ORDER.name
+        for name in ("RandomElement", "RandomSubset", "RandomSetOfSubsets", "TLCSet", "TLCGetAndSet"):
+            with self.subTest(name=name):
+                path.write_text(ORDER.read_text().replace("copies = 0", f"copies = {name}({{0}})"))
+                result = self.invoke(path, "--invariant", "Safe", expected="error")
+                self.assertIn(name, result["reason"])
+                self.assertFalse((self.root / "evidence").exists())
+
     def test_wrong_jar_never_runs(self):
         jar = self.root / "fake.jar"
         jar.write_bytes(b"not TLC")
@@ -135,7 +144,8 @@ class LiveTLC(unittest.TestCase):
 
     def test_safety_can_pass_despite_infinite_retry(self):
         self.order("TRUE", "FALSE", out="safety")
-        self.order("TRUE", "FALSE", "--property", "EventuallyDone", expected="violation", kind="temporal")
+        result = self.order("TRUE", "FALSE", "--property", "EventuallyDone", expected="violation", kind="temporal")
+        self.assertEqual(result["loop"], "back_to_state")
         self.assertEqual([a[1]["name"] for a in self.trace()["action"]], ["LoseReply", "Retry", "Wake"])
         self.assertEqual(self.trace()["action"][-1][-1][0], 2)
 
@@ -168,9 +178,14 @@ class LiveTLC(unittest.TestCase):
     def test_unfair_scheduler_can_stutter(self):
         path = self.root / ORDER.name
         path.write_text(ORDER.read_text().replace(r" /\ WF_vars(Next)", ""), encoding="utf-8")
-        self.invoke(path, "--set", "Dedupe=TRUE", "--set", "AckExisting=TRUE",
-                    "--property", "EventuallyDone", expected="violation", kind="temporal")
+        result = self.invoke(path, "--set", "Dedupe=TRUE", "--set", "AckExisting=TRUE",
+                             "--property", "EventuallyDone", expected="violation", kind="temporal")
+        self.assertEqual(result["loop"], "stuttering")
         self.assertIn("Stuttering", (self.root / "evidence" / "tlc.log").read_text(encoding="utf-8"))
+
+    def test_unknown_setting_cannot_be_silently_ignored(self):
+        self.order("TRUE", "TRUE", "--property", "EventuallyDone",
+                   "--set", "RetiredOption=FALSE", expected="error")
 
     def test_constant_property_is_inconclusive(self):
         path = self.root / ORDER.name

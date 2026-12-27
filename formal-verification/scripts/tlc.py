@@ -65,7 +65,11 @@ def classify(log, exit_code, invariants, properties, reach):
     if exit_code in VIOLATIONS:
         kind, markers = VIOLATIONS[exit_code]
         if any(c in markers and s == 1 for c, s, _ in messages):
-            return {"status": "violation", "kind": kind}
+            result = {"status": "violation", "kind": kind}
+            # A stuttering self-loop can repeat the preceding action name in JSON.
+            if kind == "temporal" and (2218 in ids or 2122 in ids):
+                result["loop"] = "stuttering" if 2218 in ids else "back_to_state"
+            return result
     if exit_code:
         return problem(f"TLC exit {exit_code}, inspect tlc.log")
     if 2149 in ids:
@@ -117,13 +121,26 @@ def config(args):
     return "\n".join(lines) + "\n"
 
 
-def check(args, java, jar, scratch):
+def entry_module(args, directory):
+    # TLC ignores unknown constant assignments in .cfg. Ask SANY to resolve
+    # every name and TLC to check the effective value before exploring states.
+    if not args.set:
+        return args.model.name
+    name = args.model.stem + "_Settings"
+    lines = [f"---- MODULE {name} ----", "EXTENDS " + args.model.stem]
+    lines.extend("ASSUME " + setting for setting in args.set)
+    module = directory / (name + ".tla")
+    module.write_bytes(("\n".join(lines) + "\n====\n").encode("ascii"))
+    return module.name
+
+
+def check(args, java, jar, scratch, entry):
     out = args.out
     log = out / "tlc.log"
     command = [java, "-Xmx256m", "-XX:+UseParallelGC", "-Dfile.encoding=UTF-8",
                "-Duser.language=en", "-Duser.country=US", "-jar", str(jar),
                "-workers", "1", "-fp", "0", "-lncheck", "final", "-tool", "-noGenerateSpecTE",
-               "-coverage", "1", "-dumpTrace", "json", "trace.json", "-config", "Run.cfg", args.model.name]
+               "-coverage", "1", "-dumpTrace", "json", "trace.json", "-config", "Run.cfg", entry]
     env = os.environ.copy()
     for key in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "CLASSPATH"):
         env.pop(key, None)
@@ -153,8 +170,10 @@ def run(args):
     if args.model.suffix != ".tla" or not re.fullmatch(NAME, args.model.stem):
         raise ValueError("use a simple ModuleName.tla")
     source = args.model.read_bytes()
-    if re.search(rb"\bTLCSet\b", source):
-        raise ValueError("TLCSet can stop the search early")
+    # Conservative source check, including comments. This is not a sandbox.
+    unsafe = re.search(rb"\b(TLCSet|TLCGetAndSet|RandomElement|RandomSubset|RandomSetOfSubsets)\b", source)
+    if unsafe:
+        raise ValueError(f"{unsafe[0].decode()} can stop or sample an exhaustive search")
     if not args.jar:
         raise ValueError("provide --jar or TLA2TOOLS_JAR for TLC 1.8.0")
     binary = Path(args.jar).read_bytes()
@@ -170,11 +189,13 @@ def run(args):
         scratch = Path(folder)
         jar = scratch / "tla2tools.jar"
         jar.write_bytes(binary)
-        for directory in (scratch, args.out):
-            (directory / args.model.name).write_bytes(source)
-            (directory / "Run.cfg").write_bytes(cfg.encode("ascii"))
-        result = check(args, os.path.abspath(java), jar, scratch)
-    result.update(output=str(args.out.resolve()), reach=args.reach, timeout=args.timeout,
+        (scratch / args.model.name).write_bytes(source)
+        (scratch / "Run.cfg").write_bytes(cfg.encode("ascii"))
+        entry = entry_module(args, scratch)
+        for filename in {entry, args.model.name, "Run.cfg"}:
+            shutil.copyfile(scratch / filename, args.out / filename)
+        result = check(args, os.path.abspath(java), jar, scratch, entry)
+    result.update(output=str(args.out.resolve()), module=entry, reach=args.reach, timeout=args.timeout,
                   seconds=round(time.monotonic() - start, 3), tlc="1.8.0", jar_sha256=SHA256)
     (args.out / "result.json").write_bytes((json.dumps(result) + "\n").encode("ascii"))
     return result
