@@ -1,3 +1,25 @@
+# Version 4.16 - 2026-12-27
+
+- Added optional [TLA+ and TLC](formal-verification/references/tla.md)
+  for protocol progress and deadlocks. Keep simpler sufficient checks.
+  No change to routing, required gates or the default Python runtime.
+- Added a lost-reply model, a local runner pinned to TLC 1.8.0, and
+  [validation](validation/formal-verification.md) against the reservation
+  example and the retry loop. Java and the JAR are external and optional.
+- Independent checks prompted three safeguards. Check supplied settings
+  in a generated module, reject common sampling operators and distinguish
+  stuttering from a loop back to a prior state in the result.
+- Regenerated MANIFEST.json for the skill, examples, tests and notes.
+
+# Version 4.15 - 2026-12-27
+
+- The finite checker requires a nonempty list of initial states. Wrap a
+  single tuple in a list. It now reports a known violation at the state cap.
+- Added optional trace comparison, a plain-language or Mermaid view of the
+  reservation failure, and guidance on linking a model to the checked code.
+- Extended [validation](validation/formal-verification.md) and regenerated
+  MANIFEST.json. No additional runtime dependency or workflow change.
+
 # Version 4.14 - 2026-12-27
 
 Owner-requested change: a claude.ai account can load this repository as a

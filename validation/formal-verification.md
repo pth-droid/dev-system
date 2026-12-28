@@ -24,7 +24,78 @@ This is an optional method. The standard install and workflow are unchanged.
   explains the solver interface and its logical theories. The experiment
   below uses mathematical integers and a search for a counterexample.
 
-## Checker observations
+## 4.16 optional TLA+ checks
+
+See [when to use TLC](../formal-verification/references/tla.md). Run
+`python -B -m unittest discover -s validation` from the repository root.
+For the live checks set `TLA2TOOLS_JAR` and supply Java as described in
+the guide. Without the JAR, live cases are explicitly skipped. The remaining
+tests include incomplete, duplicate and contradictory output and a wrong JAR.
+No project needs Java to use the Python checker.
+
+- With Java 21 and TLC 1.8.0 the [seat model](Seat.tla) exposed the split
+  read and write in four actions. The atomic case had three distinct states.
+  In five local Windows trials the median elapsed time to check both variants
+  was 0.066 s with the Python example and 2.16 s with TLC. This includes one
+  Python process for the pair versus two runner and JVM launches, with TLC
+  also checking for deadlocks and saving evidence. It excludes model writing,
+  installation and review. Prefer the smaller tool for this safety question.
+- [OrderSync](../formal-verification/assets/OrderSync.tla) showed why the
+  extra check can matter. Lost acknowledgement and no deduplication allowed
+  two copies. Deduplication alone passed the invariant in four states but
+  failed eventual completion. A duplicate acknowledgement fixed the loop
+  within this model. With weak fairness removed, TLC found a stuttering run.
+- A separate SQLite exercise used a file database and another reader. After
+  a lost first reply the unguarded write produced counts 0, 1, 2. A unique
+  key kept one row but the worker still retried when it received no success
+  on conflict. Acknowledging the existing row finished with one copy. This
+  exercise compared finite prefixes only. It says nothing about a live service.
+- An independent two-boat model exposed a stale configuration setting,
+  missed choices under random sampling and a repeated action name in a
+  stuttering trace. The runner now checks supplied names and values with
+  TLC, blocks common sampling operators and reads the loop type from the log.
+  A declared but unused option still needs a sensitivity check.
+- TLC by itself returned zero on an empty initial state set and a constant
+  check in the trials. The runner rejects both. Coverage and a successful
+  temporal run still cannot detect a wrong abstraction, assumptions that
+  imply the answer or an unreachable antecedent inside a formula. Compare
+  controls and code. Use a fresh review of tool output before changing the
+  pinned version, especially the [message IDs](https://github.com/tlaplus/tlaplus/blob/v1.8.0/tlatools/org.lamport.tlatools/src/tlc2/output/EC.java).
+
+## 4.15 reliability checks, 2026-12-27
+
+Run `python -B -m unittest discover -s validation` at the package root.
+The 4.15 suite had 24 tests. It needs Python and SQLite from its standard
+library. The skill itself still runs without SQLite.
+
+- The 4.14 checker accepted `("idle", "idle")` as the collection of starts,
+  then reported one state and zero transitions as complete. Wrap each
+  initial state in a nonempty list, for example `[("idle", "idle")]`.
+  Callers that supplied tuples as the outer container must migrate. The
+  bundled model also rejects missing phases and wrong state shapes.
+- If the first state over the storage cap breaks the rule, the checker
+  returns the counterexample without storing another key. Otherwise it
+  reports a limit. It never credits an unexamined transition.
+- The SQLite replay reads each write from the other connection. For a
+  one-seat policy, counts 0, 1, 2 diverge at the second write. Counts
+  0, 1, 1 match that run. A Boolean success flag cannot stand in for a count.
+  The policy compares actual effects, independently of the scheduling model.
+- The tests caught all 32 deliberate faults tried in isolated copies,
+  including an extra edge, zero and Boolean limits, missing start validation
+  and ignoring witness checks on equal arrivals. This is a one-off sample.
+- An independent check compared first mismatch locations across 41,472
+  traces of four observations on all directed graphs with three vertices.
+  All agreed. The four-vertex shortest-path comparison also passed again.
+- Run `python -B formal-verification/scripts/example.py --format plain`
+  for the four actions or select `--format mermaid` for the diagram source.
+  The rendered example showed five states linked in order. It illustrates
+  one failure path and omits the other schedules.
+
+The entry instructions are unchanged. No additional tool or check is
+required on ordinary tasks. The figures below for timings and text size
+describe the earlier revision.
+
+## 4.13 checker observations
 
 Run `python -B -m unittest validation.test_finite` from the package root.
 Eleven tests passed on Windows with Python 3.14.4. The suite compares the checker
